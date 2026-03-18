@@ -1,0 +1,2681 @@
+{
+    "rid": "hospital_1",
+    "name": "Hospital 1",
+    "description": "This information encompasses a comprehensive view of a hospital, describing the physicians and nurses working at the hospital; as well as the hospital patients, their appointments, and their medications. Additionally, this information details buildings (“blocks”), floors, and rooms within the hospital, including their availability.",
+    "schema_version": 3.0,
+    "data_source": {
+        "type": "sqlite",
+        "connection_string": "/home/cameron/spark-3.5.1-bin-hadoop3/local_databases/hospital_1.sqlite",
+        "joins": [
+            {
+                "name": "Undergoes.Patient->Patient.SSN",
+                "from_table": "Undergoes",
+                "from_column": "Patient",
+                "to_table": "Patient",
+                "to_column": "SSN",
+                "type": "integer"
+            },
+            {
+                "name": "On_Call.BlockFloor->Block.BlockFloor",
+                "from_table": "On_Call",
+                "from_column": "BlockFloor",
+                "to_table": "Block",
+                "to_column": "BlockFloor",
+                "type": "integer"
+            },
+            {
+                "name": "On_Call.BlockFloor->Block.BlockCode",
+                "from_table": "On_Call",
+                "from_column": "BlockFloor",
+                "to_table": "Block",
+                "to_column": "BlockCode",
+                "type": "integer"
+            },
+            {
+                "name": "Prescribes.Appointment->Appointment.AppointmentID",
+                "from_table": "Prescribes",
+                "from_column": "Appointment",
+                "to_table": "Appointment",
+                "to_column": "AppointmentID",
+                "type": "integer"
+            },
+            {
+                "name": "Undergoes.AssistingNurse->Nurse.EmployeeID",
+                "from_table": "Undergoes",
+                "from_column": "AssistingNurse",
+                "to_table": "Nurse",
+                "to_column": "EmployeeID",
+                "type": "integer"
+            },
+            {
+                "name": "Prescribes.Physician->Physician.EmployeeID",
+                "from_table": "Prescribes",
+                "from_column": "Physician",
+                "to_table": "Physician",
+                "to_column": "EmployeeID",
+                "type": "integer"
+            },
+            {
+                "name": "Undergoes.Procedures->Procedures.Code",
+                "from_table": "Undergoes",
+                "from_column": "Procedures",
+                "to_table": "Procedures",
+                "to_column": "Code",
+                "type": "integer"
+            },
+            {
+                "name": "Room.BlockFloor->Block.BlockFloor",
+                "from_table": "Room",
+                "from_column": "BlockFloor",
+                "to_table": "Block",
+                "to_column": "BlockFloor",
+                "type": "integer"
+            },
+            {
+                "name": "Affiliated_With.Physician->Physician.EmployeeID",
+                "from_table": "Affiliated_With",
+                "from_column": "Physician",
+                "to_table": "Physician",
+                "to_column": "EmployeeID",
+                "type": "integer"
+            },
+            {
+                "name": "Room.BlockFloor->Block.BlockCode",
+                "from_table": "Room",
+                "from_column": "BlockFloor",
+                "to_table": "Block",
+                "to_column": "BlockCode",
+                "type": "integer"
+            },
+            {
+                "name": "Appointment.Patient->Patient.SSN",
+                "from_table": "Appointment",
+                "from_column": "Patient",
+                "to_table": "Patient",
+                "to_column": "SSN",
+                "type": "integer"
+            },
+            {
+                "name": "Stay.Patient->Patient.SSN",
+                "from_table": "Stay",
+                "from_column": "Patient",
+                "to_table": "Patient",
+                "to_column": "SSN",
+                "type": "integer"
+            },
+            {
+                "name": "Prescribes.Patient->Patient.SSN",
+                "from_table": "Prescribes",
+                "from_column": "Patient",
+                "to_table": "Patient",
+                "to_column": "SSN",
+                "type": "integer"
+            },
+            {
+                "name": "Undergoes.Stay->Stay.StayID",
+                "from_table": "Undergoes",
+                "from_column": "Stay",
+                "to_table": "Stay",
+                "to_column": "StayID",
+                "type": "integer"
+            },
+            {
+                "name": "Department.Head->Physician.EmployeeID",
+                "from_table": "Department",
+                "from_column": "Head",
+                "to_table": "Physician",
+                "to_column": "EmployeeID",
+                "type": "integer"
+            },
+            {
+                "name": "Trained_In.Physician->Physician.EmployeeID",
+                "from_table": "Trained_In",
+                "from_column": "Physician",
+                "to_table": "Physician",
+                "to_column": "EmployeeID",
+                "type": "integer"
+            },
+            {
+                "name": "Affiliated_With.Department->Department.DepartmentID",
+                "from_table": "Affiliated_With",
+                "from_column": "Department",
+                "to_table": "Department",
+                "to_column": "DepartmentID",
+                "type": "integer"
+            },
+            {
+                "name": "Appointment.Physician->Physician.EmployeeID",
+                "from_table": "Appointment",
+                "from_column": "Physician",
+                "to_table": "Physician",
+                "to_column": "EmployeeID",
+                "type": "integer"
+            },
+            {
+                "name": "Patient.PCP->Physician.EmployeeID",
+                "from_table": "Patient",
+                "from_column": "PCP",
+                "to_table": "Physician",
+                "to_column": "EmployeeID",
+                "type": "integer"
+            },
+            {
+                "name": "On_Call.Nurse->Nurse.EmployeeID",
+                "from_table": "On_Call",
+                "from_column": "Nurse",
+                "to_table": "Nurse",
+                "to_column": "EmployeeID",
+                "type": "integer"
+            },
+            {
+                "name": "Stay.Room->Room.RoomNumber",
+                "from_table": "Stay",
+                "from_column": "Room",
+                "to_table": "Room",
+                "to_column": "RoomNumber",
+                "type": "integer"
+            },
+            {
+                "name": "Prescribes.Medication->Medication.Code",
+                "from_table": "Prescribes",
+                "from_column": "Medication",
+                "to_table": "Medication",
+                "to_column": "Code",
+                "type": "integer"
+            },
+            {
+                "name": "Undergoes.Physician->Physician.EmployeeID",
+                "from_table": "Undergoes",
+                "from_column": "Physician",
+                "to_table": "Physician",
+                "to_column": "EmployeeID",
+                "type": "integer"
+            },
+            {
+                "name": "Trained_In.Treatment->Procedures.Code",
+                "from_table": "Trained_In",
+                "from_column": "Treatment",
+                "to_table": "Procedures",
+                "to_column": "Code",
+                "type": "integer"
+            },
+            {
+                "name": "Appointment.PrepNurse->Nurse.EmployeeID",
+                "from_table": "Appointment",
+                "from_column": "PrepNurse",
+                "to_table": "Nurse",
+                "to_column": "EmployeeID",
+                "type": "integer"
+            }
+        ]
+    },
+    "ontology": {
+        "entities": [
+            {
+                "name": "Physician",
+                "nicename": [
+                    "Physician",
+                    "Physicians"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Physician",
+                        "columns": [
+                            "EmployeeID"
+                        ]
+                    }
+                },
+                "reference": "{EmployeeID}",
+                "metrics": [],
+                "attributes": {
+                    "Name": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Physician Name",
+                            "Physician Names"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Name attribute of a Physician represents the full name of the medical professional, such as 'Bob Kelso', 'Keith Dudemeister', 'Elliot Reid', 'Christopher Turk', or 'John Dorian', providing a clear identification of the individual in a healthcare setting."
+                    },
+                    "Position": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "Position"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Role",
+                            "Roles"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Position attribute of a Physician indicates their specific role within the medical hierarchy, which can include titles such as 'MD Resident', 'Staff Internist', 'Surgical Attending Physician', 'Head Chief of Medicine', and 'Attending Physician'. This classification helps define their level of training, responsibility, and area of expertise in patient care."
+                    },
+                    "Ssn": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Social Security Number",
+                            "Social Security Numbers"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Ssn attribute of a Physician uniquely identifies them through a nine-digit number, such as 333333333, 666666666, or 777777777, ensuring accurate record-keeping and patient confidentiality. Example values include 555555555 and 111111111."
+                    }
+                },
+                "aggregable_attributes": {
+                    "UndergoesPatientInsuranceid": {
+                        "nicename": [
+                            "Undergoes Patient Insurance id",
+                            "Undergoes Patient Insurance ids"
+                        ],
+                        "description": "The UndergoesPatientInsuranceid attribute of a Physician represents unique identifiers for patient insurance records, with example values including 68476213, 68421879, 65465421, and 36546321. This attribute is essential for linking physicians to the appropriate insurance information for their patients.",
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "InsuranceID"
+                            ],
+                            "joins": [
+                                "Undergoes.Physician->Physician.EmployeeID",
+                                "Undergoes.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "UndergoesNurseRegistered": {
+                        "nicename": [
+                            "Undergoes Nurse Registered",
+                            "Undergoes Nurses Registered"
+                        ],
+                        "description": "The UndergoesNurseRegistered attribute of a Physician indicates whether the physician has completed training under a registered nurse, with example values reflecting this status: True (indicating training completed), False (indicating no training), and True (indicating additional training completed).",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Registered"
+                            ],
+                            "joins": [
+                                "Undergoes.Physician->Physician.EmployeeID",
+                                "Undergoes.AssistingNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "UndergoesNurseSsn": {
+                        "nicename": [
+                            "Undergoes Nurse Ssn",
+                            "Undergoes Nurse Ssns"
+                        ],
+                        "description": "The UndergoesNurseSsn attribute of a Physician represents the Social Security Numbers (SSNs) of nurses involved in patient care, with example values including 111111110, 333333330, and 222222220. This attribute helps in tracking and managing the nursing staff associated with a physician's practice.",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Undergoes.Physician->Physician.EmployeeID",
+                                "Undergoes.AssistingNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "UndergoesNurseOnCallBlockcode": {
+                        "nicename": [
+                            "Undergoes Nurse On Call Block code",
+                            "Undergoes Nurses On Call Block codes"
+                        ],
+                        "description": "The UndergoesNurseOnCallBlockcode attribute of a Physician indicates the frequency of nurse on-call services required, with example values such as [2, 2, 1, 3, 3] representing varying levels of on-call support needed for patient care.",
+                        "source": {
+                            "table": "On_Call",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Undergoes.Physician->Physician.EmployeeID",
+                                "Undergoes.AssistingNurse->Nurse.EmployeeID",
+                                "On_Call.Nurse->Nurse.EmployeeID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "UndergoesStayRoomBlockcode": {
+                        "nicename": [
+                            "Undergoes Stay Room Block code",
+                            "Undergoes Stay Room Block codes"
+                        ],
+                        "description": "The UndergoesStayRoomBlockcode attribute of a Physician indicates the number of stay room blocks assigned for patient care, with example values such as [3, 2, 3, 3, 1] representing varying levels of room allocation across different cases or time periods.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Undergoes.Physician->Physician.EmployeeID",
+                                "Undergoes.Stay->Stay.StayID",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "UndergoesStayRoomUnavailable": {
+                        "nicename": [
+                            "Undergoes Stay Room Unavailable",
+                            "Undergoes Stay Rooms Unavailable"
+                        ],
+                        "description": "The UndergoesStayRoomUnavailable attribute of a Physician indicates whether a physician is currently unable to provide patient care due to unavailability of stay rooms; for example, a value of [False, False, False, False, False] suggests that there are no current restrictions on room availability for the physician.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "Unavailable"
+                            ],
+                            "joins": [
+                                "Undergoes.Physician->Physician.EmployeeID",
+                                "Undergoes.Stay->Stay.StayID",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "DepartmentAffiliatedWithPrimaryaffiliation": {
+                        "nicename": [
+                            "Department Affiliated With Primary Affiliation",
+                            "Departments Affiliated With Primary Affiliations"
+                        ],
+                        "description": "The DepartmentAffiliatedWithPrimaryaffiliation attribute of a Physician indicates whether the physician is associated with a specific department within their primary affiliation, with values reflecting this relationship as follows: [True, True, True, False, True], where \"True\" signifies an active affiliation and \"False\" indicates no current departmental association.",
+                        "source": {
+                            "table": "Affiliated_With",
+                            "columns": [
+                                "PrimaryAffiliation"
+                            ],
+                            "joins": [
+                                "Department.Head->Physician.EmployeeID",
+                                "Affiliated_With.Department->Department.DepartmentID"
+                            ]
+                        },
+                        "isa": "boolean",
+                        "type": [
+                            "Categorical"
+                        ]
+                    },
+                    "UndergoesProceduresCost": {
+                        "nicename": [
+                            "Undergoes Procedures Cost",
+                            "Undergoes Procedures Costs"
+                        ],
+                        "description": "The UndergoesProceduresCost attribute of a Physician represents the various costs associated with medical procedures, with example values ranging from $25.00 for minor interventions to $10,000.00 for more complex surgeries, including intermediate costs such as $1,500.00, $4,899.00, and $4,500.00.",
+                        "source": {
+                            "table": "Procedures",
+                            "columns": [
+                                "Cost"
+                            ],
+                            "joins": [
+                                "Undergoes.Physician->Physician.EmployeeID",
+                                "Undergoes.Procedures->Procedures.Code"
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Department",
+                "nicename": [
+                    "Department",
+                    "Departments"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Department",
+                        "columns": [
+                            "DepartmentID"
+                        ]
+                    }
+                },
+                "reference": "{DepartmentID}",
+                "metrics": [],
+                "attributes": {
+                    "Name": {
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Specialization",
+                            "Specializations"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Name attribute of the Department represents the specific area of medical specialization, such as Psychiatry, General Medicine, or Surgery, indicating the focus of care and expertise within the healthcare facility."
+                    },
+                    "PhysicianName": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": [
+                                "Department.Head->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PhysicianPosition": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "Position"
+                            ],
+                            "joins": [
+                                "Department.Head->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PhysicianSsn": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Department.Head->Physician.EmployeeID"
+                            ]
+                        }
+                    }
+                },
+                "aggregable_attributes": {
+                    "AffiliatedWithPrimaryaffiliation": {
+                        "nicename": [
+                            "Affiliated With Primary Affiliation",
+                            "Affiliated With Primary Affiliations"
+                        ],
+                        "description": "The AffiliatedWithPrimaryaffiliation attribute of the Department indicates whether the department is associated with the primary affiliation, with values reflecting this status as follows: [True, True, True, False, True], where 'True' signifies an active affiliation and 'False' indicates no affiliation.",
+                        "source": {
+                            "table": "Affiliated_With",
+                            "columns": [
+                                "PrimaryAffiliation"
+                            ],
+                            "joins": [
+                                "Affiliated_With.Department->Department.DepartmentID"
+                            ]
+                        },
+                        "isa": "boolean",
+                        "type": [
+                            "Categorical"
+                        ]
+                    },
+                    "AffiliatedWithPhysicianSsn": {
+                        "nicename": [
+                            "Affiliated With Physician Ssn",
+                            "Affiliated With Physicians Ssn"
+                        ],
+                        "description": "The AffiliatedWithPhysicianSsn attribute of the Department represents the Social Security Numbers (SSNs) of physicians associated with the department, such as [999999999, 111111111, 888888888, 222222222, 444444444], ensuring accurate tracking of physician affiliations.",
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Affiliated_With.Department->Department.DepartmentID",
+                                "Affiliated_With.Physician->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "AffiliatedWithPhysicianPatientInsuranceid": {
+                        "nicename": [
+                            "Affiliated With Physician Patient Insurance id",
+                            "Affiliated With Physician Patient Insurance IDs"
+                        ],
+                        "description": "The AffiliatedWithPhysicianPatientInsuranceid attribute of the Department represents unique identifiers for insurance affiliations, such as [68421879, 36546321, 65465421, 68476213], which link specific departments to the insurance plans associated with their patients.",
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "InsuranceID"
+                            ],
+                            "joins": [
+                                "Affiliated_With.Department->Department.DepartmentID",
+                                "Affiliated_With.Physician->Physician.EmployeeID",
+                                "Patient.PCP->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "AffiliatedWithPhysicianTrainedInProceduresCost": {
+                        "nicename": [
+                            "Affiliated With Physician Trained In Procedures Cost",
+                            "Affiliated With Physicians Trained In Procedures Costs"
+                        ],
+                        "description": "The AffiliatedWithPhysicianTrainedInProceduresCost attribute of a Department represents the range of costs associated with procedures performed by physicians trained in specific techniques, with example values including $1,500.00, $4,899.00, $5,600.00, $4,500.00, and $3,750.00. This attribute helps in understanding the financial implications of specialized medical services offered within the department.",
+                        "source": {
+                            "table": "Procedures",
+                            "columns": [
+                                "Cost"
+                            ],
+                            "joins": [
+                                "Affiliated_With.Department->Department.DepartmentID",
+                                "Affiliated_With.Physician->Physician.EmployeeID",
+                                "Trained_In.Physician->Physician.EmployeeID",
+                                "Trained_In.Treatment->Procedures.Code"
+                            ]
+                        }
+                    },
+                    "AffiliatedWithPhysicianAppointmentNurseRegistered": {
+                        "nicename": [
+                            "Affiliated With Physician Appointment Nurse Registered",
+                            "Affiliated With Physician Appointment Nurses Registered"
+                        ],
+                        "description": "The AffiliatedWithPhysicianAppointmentNurseRegistered attribute of the Department indicates whether a registered nurse is associated with physician appointments, with example values reflecting this affiliation: True (indicating a nurse is affiliated), False (indicating no affiliation), and True (indicating another nurse is also affiliated).",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Registered"
+                            ],
+                            "joins": [
+                                "Affiliated_With.Department->Department.DepartmentID",
+                                "Affiliated_With.Physician->Physician.EmployeeID",
+                                "Appointment.Physician->Physician.EmployeeID",
+                                "Appointment.PrepNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "AffiliatedWithPhysicianAppointmentNurseSsn": {
+                        "nicename": [
+                            "Affiliated With Physician Appointment Nurse Ssn",
+                            "Affiliated With Physician Appointment Nurses Ssn"
+                        ],
+                        "description": "The AffiliatedWithPhysicianAppointmentNurseSsn attribute of the Department represents the Social Security Numbers (SSNs) of nurses associated with physician appointments, with example values including 111111110, 222222220, and 333333330. This attribute is crucial for tracking and managing nurse assignments within the department.",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Affiliated_With.Department->Department.DepartmentID",
+                                "Affiliated_With.Physician->Physician.EmployeeID",
+                                "Appointment.Physician->Physician.EmployeeID",
+                                "Appointment.PrepNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "AffiliatedWithPhysicianAppointmentNurseOnCallBlockcode": {
+                        "nicename": [
+                            "Affiliated With Physician Appointment Nurse On Call Blockcode",
+                            "Affiliated With Physician Appointment Nurse On Call Blockcodes"
+                        ],
+                        "description": "The AffiliatedWithPhysicianAppointmentNurseOnCallBlockcode attribute of the Department indicates the specific block codes associated with nurse on-call appointments, with example values including [2, 3, 1, 3, 1], which represent different scheduling or availability statuses for nursing staff in relation to physician appointments.",
+                        "source": {
+                            "table": "On_Call",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Affiliated_With.Department->Department.DepartmentID",
+                                "Affiliated_With.Physician->Physician.EmployeeID",
+                                "Appointment.Physician->Physician.EmployeeID",
+                                "Appointment.PrepNurse->Nurse.EmployeeID",
+                                "On_Call.Nurse->Nurse.EmployeeID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "AffiliatedWithPhysicianPatientStayRoomBlockcode": {
+                        "nicename": [
+                            "Affiliated With Physician Patient Stay Room Blockcode",
+                            "Affiliated With Physician Patient Stay Room Blockcodes"
+                        ],
+                        "description": "The AffiliatedWithPhysicianPatientStayRoomBlockcode attribute of the Department indicates the relationship between physicians and patient stay room assignments, with example values such as [3, 2, 2, 2, 3] representing different levels of affiliation or block coding for room assignments.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Affiliated_With.Department->Department.DepartmentID",
+                                "Affiliated_With.Physician->Physician.EmployeeID",
+                                "Patient.PCP->Physician.EmployeeID",
+                                "Stay.Patient->Patient.SSN",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "AffiliatedWithPhysicianPatientStayRoomUnavailable": {
+                        "nicename": [
+                            "Affiliated With Physician Patient Stay Room Unavailable",
+                            "Affiliated With Physician Patient Stay Rooms Unavailable"
+                        ],
+                        "description": "The AffiliatedWithPhysicianPatientStayRoomUnavailable attribute of a Department indicates whether a physician's affiliation affects the availability of patient stay rooms, with example values showing that in most cases (False, False, False, False), rooms are available, except for one instance (True) where a room is unavailable due to the physician's affiliation.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "Unavailable"
+                            ],
+                            "joins": [
+                                "Affiliated_With.Department->Department.DepartmentID",
+                                "Affiliated_With.Physician->Physician.EmployeeID",
+                                "Patient.PCP->Physician.EmployeeID",
+                                "Stay.Patient->Patient.SSN",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Appointment",
+                "nicename": [
+                    "Appointment",
+                    "Appointments"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Appointment",
+                        "columns": [
+                            "AppointmentID"
+                        ]
+                    }
+                },
+                "reference": "{AppointmentID}",
+                "metrics": [],
+                "attributes": {
+                    "Start": {
+                        "source": {
+                            "table": "Appointment",
+                            "columns": [
+                                "Start"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Start Time",
+                            "Start Times"
+                        ],
+                        "isa": "timestamp",
+                        "type": [
+                            "Datetime"
+                        ],
+                        "description": "The Start attribute of an Appointment specifies the date and time when the appointment begins, with example values such as April 24, 2008, at 10:00 AM and April 26, 2008, at 10:00 AM or 12:00 PM, indicating various potential starting points for scheduled events."
+                    },
+                    "End": {
+                        "source": {
+                            "table": "Appointment",
+                            "columns": [
+                                "End"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "End Time",
+                            "End Times"
+                        ],
+                        "isa": "timestamp",
+                        "type": [
+                            "Datetime"
+                        ],
+                        "description": "The End attribute of an Appointment specifies the date and time when the appointment concludes, with example values such as April 25, 2008, at 11:00 AM, April 21, 2008, at 11:00 AM, April 26, 2008, at 1:00 PM, April 26, 2008, at 11:00 AM, and April 27, 2008, at 11:00 AM."
+                    },
+                    "Examinationroom": {
+                        "source": {
+                            "table": "Appointment",
+                            "columns": [
+                                "ExaminationRoom"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Examination Room",
+                            "Examination Rooms"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Examinationroom attribute of an Appointment indicates the specific room assigned for the examination, with example values such as 'C', 'A', 'C', 'B', and 'B' representing different designated spaces within the facility."
+                    },
+                    "PatientName": {
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": [
+                                "Appointment.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "PatientAddress": {
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "Address"
+                            ],
+                            "joins": [
+                                "Appointment.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "PatientPhone": {
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "Phone"
+                            ],
+                            "joins": [
+                                "Appointment.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "PatientInsuranceid": {
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "InsuranceID"
+                            ],
+                            "joins": [
+                                "Appointment.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "PhysicianName": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": [
+                                "Appointment.Physician->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PhysicianPosition": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "Position"
+                            ],
+                            "joins": [
+                                "Appointment.Physician->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PhysicianSsn": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Appointment.Physician->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "NurseName": {
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": [
+                                "Appointment.PrepNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "NursePosition": {
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Position"
+                            ],
+                            "joins": [
+                                "Appointment.PrepNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "NurseRegistered": {
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Registered"
+                            ],
+                            "joins": [
+                                "Appointment.PrepNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "NurseSsn": {
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Appointment.PrepNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    }
+                },
+                "aggregable_attributes": {
+                    "PrescribesPhysicianSsn": {
+                        "nicename": [
+                            "Prescribes Physician Ssn",
+                            "Prescribes Physician Ssns"
+                        ],
+                        "description": "The PrescribesPhysicianSsn attribute of an Appointment represents the Social Security Number (SSN) of the physician who prescribed the appointment, with example values including 999999999, 333333333, 888888888, 555555555, and 444444444. This attribute is crucial for identifying the prescribing physician in medical records and billing processes.",
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Prescribes.Appointment->Appointment.AppointmentID",
+                                "Prescribes.Physician->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PrescribesPatientInsuranceid": {
+                        "nicename": [
+                            "Prescribes Patient Insurance id",
+                            "Prescribes Patient Insurance IDs"
+                        ],
+                        "description": "The PrescribesPatientInsuranceid attribute of an Appointment uniquely identifies the patient's insurance provider, with example values including 65465421, 68421879, 36546321, and 68476213. This attribute ensures accurate billing and insurance processing for the patient's visit.",
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "InsuranceID"
+                            ],
+                            "joins": [
+                                "Prescribes.Appointment->Appointment.AppointmentID",
+                                "Prescribes.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "PrescribesPhysicianAffiliatedWithPrimaryaffiliation": {
+                        "nicename": [
+                            "Prescribes Physician Affiliated With Primary affiliation",
+                            "Prescribing Physicians Affiliated With Primary Affiliations"
+                        ],
+                        "description": "The PrescribesPhysicianAffiliatedWithPrimaryAffiliation attribute of an Appointment indicates whether the prescribing physician is affiliated with the primary healthcare organization, with example values demonstrating consistent affiliation: [True, True, True, True, True].",
+                        "source": {
+                            "table": "Affiliated_With",
+                            "columns": [
+                                "PrimaryAffiliation"
+                            ],
+                            "joins": [
+                                "Prescribes.Appointment->Appointment.AppointmentID",
+                                "Prescribes.Physician->Physician.EmployeeID",
+                                "Affiliated_With.Physician->Physician.EmployeeID"
+                            ]
+                        },
+                        "isa": "boolean",
+                        "type": [
+                            "Categorical"
+                        ]
+                    },
+                    "PrescribesPhysicianTrainedInProceduresCost": {
+                        "nicename": [
+                            "Prescribes Physician Trained In Procedures Cost",
+                            "Prescribes Physician Trained In Procedures Costs"
+                        ],
+                        "description": "The PrescribesPhysicianTrainedInProceduresCost attribute of an Appointment indicates the cost associated with procedures prescribed by a physician trained in specific techniques, with example values ranging from $1,500.00 to $10,000.00, including amounts like $4,899.00, $5,600.00, and $4,500.00.",
+                        "source": {
+                            "table": "Procedures",
+                            "columns": [
+                                "Cost"
+                            ],
+                            "joins": [
+                                "Prescribes.Appointment->Appointment.AppointmentID",
+                                "Prescribes.Physician->Physician.EmployeeID",
+                                "Trained_In.Physician->Physician.EmployeeID",
+                                "Trained_In.Treatment->Procedures.Code"
+                            ]
+                        }
+                    },
+                    "PrescribesPatientStayRoomBlockcode": {
+                        "nicename": [
+                            "Prescribes Patient Stay Room Block code",
+                            "Prescribes Patient Stay Room Block codes"
+                        ],
+                        "description": "The PrescribesPatientStayRoomBlockcode attribute of Appointment indicates the designated room block for patient stays, with example values such as [3, 1, 3, 3, 3] representing different room assignments or categories within a healthcare facility.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Prescribes.Appointment->Appointment.AppointmentID",
+                                "Prescribes.Patient->Patient.SSN",
+                                "Stay.Patient->Patient.SSN",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "PrescribesPatientStayRoomUnavailable": {
+                        "nicename": [
+                            "Prescribes Patient Stay Room Unavailable",
+                            "Prescribes Patient Stay Rooms Unavailable"
+                        ],
+                        "description": "The PrescribesPatientStayRoomUnavailable attribute of an Appointment indicates whether a designated patient stay room is unavailable for the scheduled appointment, with example values reflecting various scenarios: [False, False, False, True, False], where \"True\" signifies a specific instance of unavailability.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "Unavailable"
+                            ],
+                            "joins": [
+                                "Prescribes.Appointment->Appointment.AppointmentID",
+                                "Prescribes.Patient->Patient.SSN",
+                                "Stay.Patient->Patient.SSN",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Patient",
+                "nicename": [
+                    "Patient",
+                    "Patients"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Patient",
+                        "columns": [
+                            "SSN"
+                        ]
+                    }
+                },
+                "reference": "{SSN}",
+                "metrics": [],
+                "attributes": {
+                    "Name": {
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Full Name",
+                            "Full Names"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Name attribute of a Patient represents the individual's full name, which can include various formats such as \"Dennis Doe,\" \"Random J. Patient,\" \"John Smith,\" or \"Grace Ritchie.\" This attribute is essential for identifying and distinguishing patients within a healthcare system."
+                    },
+                    "Address": {
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "Address"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Location",
+                            "Locations"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Address attribute of a Patient includes essential location details, such as '42 Foobar Lane', '1100 Foobaz Avenue', '37 Snafu Drive', and '101 Omgbbq Street', ensuring accurate identification and communication for healthcare services."
+                    },
+                    "Phone": {
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "Phone"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Phone",
+                            "Phones"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Phone attribute of a Patient stores the contact number for communication, with example values such as '555-2048', '555-0256', '555-1204', and '555-0512'. This ensures that healthcare providers can easily reach patients for appointments and follow-ups."
+                    },
+                    "Insuranceid": {
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "InsuranceID"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Insurance ID",
+                            "Insurance IDs"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Insuranceid attribute of a Patient uniquely identifies their insurance coverage, with example values including 36546321, 68421879, 68476213, and 65465421. This identifier is essential for processing claims and verifying patient benefits."
+                    },
+                    "PhysicianName": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": [
+                                "Patient.PCP->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PhysicianPosition": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "Position"
+                            ],
+                            "joins": [
+                                "Patient.PCP->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PhysicianSsn": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Patient.PCP->Physician.EmployeeID"
+                            ]
+                        }
+                    }
+                },
+                "aggregable_attributes": {
+                    "PrescribesAppointmentNurseRegistered": {
+                        "nicename": [
+                            "Prescribes Appointment Nurse Registered",
+                            "Prescribes Appointment Nurses Registered"
+                        ],
+                        "description": "The PrescribesAppointmentNurseRegistered attribute of a Patient indicates whether a registered nurse is authorized to prescribe appointments for the patient, with example values of True (indicating authorization), False (indicating no authorization), and True (indicating a subsequent authorization).",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Registered"
+                            ],
+                            "joins": [
+                                "Prescribes.Patient->Patient.SSN",
+                                "Prescribes.Appointment->Appointment.AppointmentID",
+                                "Appointment.PrepNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PrescribesAppointmentNurseSsn": {
+                        "nicename": [
+                            "Prescribes Appointment Nurse Ssn",
+                            "Prescribes Appointment Nurses Ssn"
+                        ],
+                        "description": "The PrescribesAppointmentNurseSsn attribute of a Patient represents the Social Security Numbers (SSNs) of nurses authorized to prescribe appointments, with example values including 333333330, 111111110, and 222222220. This attribute ensures that each appointment is linked to a qualified nursing professional for proper oversight and management.",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Prescribes.Patient->Patient.SSN",
+                                "Prescribes.Appointment->Appointment.AppointmentID",
+                                "Appointment.PrepNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PrescribesPhysicianTrainedInProceduresCost": {
+                        "nicename": [
+                            "Prescribes Physician Trained In Procedures Cost",
+                            "Prescribes Physician Trained In Procedures Costs"
+                        ],
+                        "description": "The PrescribesPhysicianTrainedInProceduresCost attribute of a Patient reflects the financial investment associated with specialized medical procedures, with example values such as $3750.0, $5600.0, $1500.0, $25.0, and $4899.0 indicating the varying costs of care provided by trained physicians.",
+                        "source": {
+                            "table": "Procedures",
+                            "columns": [
+                                "Cost"
+                            ],
+                            "joins": [
+                                "Prescribes.Patient->Patient.SSN",
+                                "Prescribes.Physician->Physician.EmployeeID",
+                                "Trained_In.Physician->Physician.EmployeeID",
+                                "Trained_In.Treatment->Procedures.Code"
+                            ]
+                        }
+                    },
+                    "PrescribesPhysicianSsn": {
+                        "nicename": [
+                            "Prescribes Physician Ssn",
+                            "Prescribes Physician Ssns"
+                        ],
+                        "description": "The PrescribesPhysicianSsn attribute of a Patient represents the Social Security Number (SSN) of the physician who prescribed treatment, with example values including 777777777, 555555555, 333333333, 888888888, and 111111111. This attribute is crucial for identifying the prescribing physician in medical records and ensuring accurate patient care.",
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Prescribes.Patient->Patient.SSN",
+                                "Prescribes.Physician->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PrescribesAppointmentNurseOnCallBlockcode": {
+                        "nicename": [
+                            "Prescribes Appointment Nurse On Call Blockcode",
+                            "Prescribes Appointment Nurses On Call Blockcodes"
+                        ],
+                        "description": "The PrescribesAppointmentNurseOnCallBlockcode attribute of Patient indicates the specific block codes assigned to nursing appointments, with example values including [1, 2, 1, 3, 2], representing different categories or types of on-call nursing services.",
+                        "source": {
+                            "table": "On_Call",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Prescribes.Patient->Patient.SSN",
+                                "Prescribes.Appointment->Appointment.AppointmentID",
+                                "Appointment.PrepNurse->Nurse.EmployeeID",
+                                "On_Call.Nurse->Nurse.EmployeeID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "StayRoomBlockcode": {
+                        "nicename": [
+                            "Stay Room Block code",
+                            "Stay Room Block codes"
+                        ],
+                        "description": "The StayRoomBlockcode attribute of a Patient represents the specific room block assignments during their stay, with example values such as [1, 1, 2, 3, 3] indicating multiple admissions or transfers within different room blocks.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Stay.Patient->Patient.SSN",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "StayRoomUnavailable": {
+                        "nicename": [
+                            "Stay Room Unavailable",
+                            "Stay Rooms Unavailable"
+                        ],
+                        "description": "The StayRoomUnavailable attribute of a Patient indicates whether a designated stay room is currently unavailable, with example values reflecting this status: [True, False, False, True, False], where 'True' signifies that the room is not accessible for patient use, and 'False' indicates availability.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "Unavailable"
+                            ],
+                            "joins": [
+                                "Stay.Patient->Patient.SSN",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "PrescribesPhysicianAffiliatedWithPrimaryaffiliation": {
+                        "nicename": [
+                            "Prescribes Physician Affiliated With Primary affiliation",
+                            "Prescribing Physicians Affiliated With Primary Affiliations"
+                        ],
+                        "description": "The PrescribesPhysicianAffiliatedWithPrimaryAffiliation attribute indicates whether the prescribing physician is affiliated with the patient's primary healthcare provider, with example values reflecting various scenarios: [True, True, False, True, True].",
+                        "source": {
+                            "table": "Affiliated_With",
+                            "columns": [
+                                "PrimaryAffiliation"
+                            ],
+                            "joins": [
+                                "Prescribes.Patient->Patient.SSN",
+                                "Prescribes.Physician->Physician.EmployeeID",
+                                "Affiliated_With.Physician->Physician.EmployeeID"
+                            ]
+                        },
+                        "isa": "boolean",
+                        "type": [
+                            "Categorical"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "Nurse",
+                "nicename": [
+                    "Nurse",
+                    "Nurses"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Nurse",
+                        "columns": [
+                            "EmployeeID"
+                        ]
+                    }
+                },
+                "reference": "{EmployeeID}",
+                "metrics": [],
+                "attributes": {
+                    "Name": {
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Nurse Name",
+                            "Nurse Names"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Name attribute of a Nurse represents the full name of the healthcare professional, such as 'Paul Flowers', 'Carla Espinosa', or 'Laverne Roberts', ensuring clear identification and personalization in patient care."
+                    },
+                    "Position": {
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Position"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Role",
+                            "Roles"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Position attribute of a Nurse indicates their specific role within the healthcare setting, which can range from a general Nurse to specialized roles such as Head Nurse, reflecting varying levels of responsibility and expertise in patient care."
+                    },
+                    "Registered": {
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Registered"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Registration Status",
+                            "Registration Statuses"
+                        ],
+                        "isa": "boolean",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Registered attribute of a Nurse indicates whether the individual is officially licensed to practice nursing, with example values reflecting their status: [True] for a registered nurse, [False] for an unregistered nurse, and [True] again for another registered nurse."
+                    },
+                    "Ssn": {
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Social Security Number",
+                            "Social Security Numbers"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Ssn attribute of a Nurse uniquely identifies each nurse with a specific Social Security Number, such as 333-33-3330, 222-22-2220, or 111-11-1110, ensuring accurate record-keeping and verification within the healthcare system."
+                    }
+                },
+                "aggregable_attributes": {
+                    "AppointmentPatientInsuranceid": {
+                        "nicename": [
+                            "Appointment Patient Insurance id",
+                            "Appointment Patient Insurance ids"
+                        ],
+                        "description": "The AppointmentPatientInsuranceid attribute of the Nurse represents unique identifiers for patient insurance records, such as 36546321, 68476213, 65465421, and 68421879, which are essential for managing patient appointments and insurance verification.",
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "InsuranceID"
+                            ],
+                            "joins": [
+                                "Appointment.PrepNurse->Nurse.EmployeeID",
+                                "Appointment.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "AppointmentPatientUndergoesProceduresCost": {
+                        "nicename": [
+                            "Appointment Patient Undergoes Procedures Cost",
+                            "Appointment Patients Undergo Procedures Costs"
+                        ],
+                        "description": "The AppointmentPatientUndergoesProceduresCost attribute of Nurse reflects the various costs associated with patient procedures, which can range significantly, as illustrated by example values such as $3750.0, $10000.0, $25.0, $1500.0, and $5600.0. This attribute helps in understanding the financial aspects of patient care and the variability in procedure pricing.",
+                        "source": {
+                            "table": "Procedures",
+                            "columns": [
+                                "Cost"
+                            ],
+                            "joins": [
+                                "Appointment.PrepNurse->Nurse.EmployeeID",
+                                "Appointment.Patient->Patient.SSN",
+                                "Undergoes.Patient->Patient.SSN",
+                                "Undergoes.Procedures->Procedures.Code"
+                            ]
+                        }
+                    },
+                    "AppointmentPhysicianSsn": {
+                        "nicename": [
+                            "Appointment Physician Ssn",
+                            "Appointment Physicians Ssn"
+                        ],
+                        "description": "The AppointmentPhysicianSsn attribute of a Nurse represents the Social Security Numbers (SSNs) of the physicians associated with patient appointments, with example values including 999999999, 333333333, 555555555, 666666666, and 444444444. This attribute ensures accurate tracking and management of physician assignments in patient care.",
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Appointment.PrepNurse->Nurse.EmployeeID",
+                                "Appointment.Physician->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "AppointmentPatientStayRoomBlockcode": {
+                        "nicename": [
+                            "Appointment Patient Stay Room Block code",
+                            "Appointment Patient Stay Room Block codes"
+                        ],
+                        "description": "The AppointmentPatientStayRoomBlockcode attribute of the Nurse indicates the specific room block codes assigned to patient stays, with example values such as [1, 2, 3, 1, 1] representing different room assignments during their treatment. This attribute helps in efficiently managing patient accommodations and ensuring proper allocation of resources.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Appointment.PrepNurse->Nurse.EmployeeID",
+                                "Appointment.Patient->Patient.SSN",
+                                "Stay.Patient->Patient.SSN",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "AppointmentPatientStayRoomUnavailable": {
+                        "nicename": [
+                            "Appointment Patient Stay Room Unavailable",
+                            "Appointment Patient Stay Rooms Unavailable"
+                        ],
+                        "description": "The AppointmentPatientStayRoomUnavailable attribute of the Nurse indicates whether a patient's designated stay room is unavailable during their appointment, with example values showing consistent availability: [False, False, False, False, False].",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "Unavailable"
+                            ],
+                            "joins": [
+                                "Appointment.PrepNurse->Nurse.EmployeeID",
+                                "Appointment.Patient->Patient.SSN",
+                                "Stay.Patient->Patient.SSN",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "AppointmentPhysicianAffiliatedWithPrimaryaffiliation": {
+                        "nicename": [
+                            "Appointment Physician Affiliated With Primary affiliation",
+                            "Appointment Physicians Affiliated With Primary Affiliations"
+                        ],
+                        "description": "The AppointmentPhysicianAffiliatedWithPrimaryaffiliation attribute indicates whether a nurse is associated with a primary physician's practice, with example values reflecting this affiliation: [True, False, True, True, True], where 'True' signifies an active affiliation and 'False' indicates no such connection.",
+                        "source": {
+                            "table": "Affiliated_With",
+                            "columns": [
+                                "PrimaryAffiliation"
+                            ],
+                            "joins": [
+                                "Appointment.PrepNurse->Nurse.EmployeeID",
+                                "Appointment.Physician->Physician.EmployeeID",
+                                "Affiliated_With.Physician->Physician.EmployeeID"
+                            ]
+                        },
+                        "isa": "boolean",
+                        "type": [
+                            "Categorical"
+                        ]
+                    },
+                    "OnCallBlockcode": {
+                        "nicename": [
+                            "On Call Block code",
+                            "On Call Block codes"
+                        ],
+                        "description": "The OnCallBlockcode attribute of a Nurse indicates the specific on-call duty assignments, with example values such as [2, 1, 1, 3, 3] representing different time blocks or shifts that the nurse is scheduled to cover during on-call periods.",
+                        "source": {
+                            "table": "On_Call",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "On_Call.Nurse->Nurse.EmployeeID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "Block",
+                "nicename": [
+                    "Block",
+                    "Blocks"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Block",
+                        "columns": [
+                            "BlockFloor",
+                            "BlockCode"
+                        ]
+                    }
+                },
+                "reference": "{BlockFloor} {BlockCode}",
+                "metrics": [],
+                "attributes": {},
+                "aggregable_attributes": {
+                    "OnCallBlockcode": {
+                        "nicename": [
+                            "On Call Block code",
+                            "On Call Block codes"
+                        ],
+                        "description": "The OnCallBlockcode attribute of Block specifies the sequence of block codes that dictate the on-call schedule, with example values such as [3, 2, 2, 1, 3] indicating the specific order and frequency of block assignments.",
+                        "source": {
+                            "table": "On_Call",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "On_Call.BlockFloor->Block.BlockFloor"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "OnCallNurseRegistered": {
+                        "nicename": [
+                            "On Call Nurse Registered",
+                            "On Call Nurse Registries"
+                        ],
+                        "description": "The OnCallNurseRegistered attribute of Block indicates whether a registered nurse is available on call, with possible values of True (indicating the nurse is available), True (indicating another nurse is also available), and False (indicating no nurse is on call).",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Registered"
+                            ],
+                            "joins": [
+                                "On_Call.BlockFloor->Block.BlockFloor",
+                                "On_Call.Nurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "OnCallNurseSsn": {
+                        "nicename": [
+                            "On Call Nurse Ssn",
+                            "On Call Nurse Ssns"
+                        ],
+                        "description": "The OnCallNurseSsn attribute of Block represents the Social Security Numbers of on-call nurses, with example values such as 222222220, 333333330, and 111111110, ensuring accurate identification and management of nursing staff.",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "On_Call.BlockFloor->Block.BlockFloor",
+                                "On_Call.Nurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "RoomStayPatientInsuranceid": {
+                        "nicename": [
+                            "Room Stay Patient Insurance id",
+                            "Room Stay Patient Insurance ids"
+                        ],
+                        "description": "The RoomStayPatientInsuranceid attribute of Block represents unique identifiers for patient insurance records associated with room stays, with example values including 68476213, 68421879, 65465421, and 36546321.",
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "InsuranceID"
+                            ],
+                            "joins": [
+                                "Room.BlockFloor->Block.BlockFloor",
+                                "Stay.Room->Room.RoomNumber",
+                                "Stay.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "RoomStayUndergoesProceduresCost": {
+                        "nicename": [
+                            "Room Stay Undergoes Procedures Cost",
+                            "Room Stay Undergoes Procedures Costs"
+                        ],
+                        "description": "The RoomStayUndergoesProceduresCost attribute of Block represents the total costs associated with procedures during a room stay, with example values ranging from $1,500.00 to $10,000.00, including amounts like $2,500.00, $4,500.00, and $5,600.00.",
+                        "source": {
+                            "table": "Procedures",
+                            "columns": [
+                                "Cost"
+                            ],
+                            "joins": [
+                                "Room.BlockFloor->Block.BlockFloor",
+                                "Stay.Room->Room.RoomNumber",
+                                "Undergoes.Stay->Stay.StayID",
+                                "Undergoes.Procedures->Procedures.Code"
+                            ]
+                        }
+                    },
+                    "RoomStayPatientPhysicianSsn": {
+                        "nicename": [
+                            "Room Stay Patient Physician Ssn",
+                            "Room Stay Patients Physicians Ssns"
+                        ],
+                        "description": "The RoomStayPatientPhysicianSsn attribute of Block represents the Social Security Numbers (SSNs) of physicians associated with patient room stays, with example values including 999999999, 777777777, 555555555, 222222222, and 111111111. This attribute is crucial for identifying and linking patient care to specific healthcare providers.",
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Room.BlockFloor->Block.BlockFloor",
+                                "Stay.Room->Room.RoomNumber",
+                                "Stay.Patient->Patient.SSN",
+                                "Patient.PCP->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "RoomStayPatientPhysicianAffiliatedWithPrimaryaffiliation": {
+                        "nicename": [
+                            "Room Stay Patient Physician Affiliated With Primary affiliation",
+                            "Room Stay Patient Physicians Affiliated With Primary Affiliations"
+                        ],
+                        "description": "The RoomStayPatientPhysicianAffiliatedWithPrimaryaffiliation attribute of Block indicates whether the patient's physician is affiliated with the primary healthcare provider, with example values such as True, False, True, True, and True reflecting varying levels of affiliation among different patient-physician pairs.",
+                        "source": {
+                            "table": "Affiliated_With",
+                            "columns": [
+                                "PrimaryAffiliation"
+                            ],
+                            "joins": [
+                                "Room.BlockFloor->Block.BlockFloor",
+                                "Stay.Room->Room.RoomNumber",
+                                "Stay.Patient->Patient.SSN",
+                                "Patient.PCP->Physician.EmployeeID",
+                                "Affiliated_With.Physician->Physician.EmployeeID"
+                            ]
+                        },
+                        "isa": "boolean",
+                        "type": [
+                            "Categorical"
+                        ]
+                    },
+                    "RoomBlockcode": {
+                        "nicename": [
+                            "Room Block code",
+                            "Room Block codes"
+                        ],
+                        "description": "The RoomBlockcode attribute of Block specifies the allocation of rooms in a structured format, where each number represents the quantity of rooms assigned to a specific category or type; for example, a RoomBlockcode of [2, 3, 3, 3, 2] indicates 2 rooms in the first category, followed by 3 in the second, third, and fourth categories, and concluding with 2 in the fifth category.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Room.BlockFloor->Block.BlockFloor"
+                            ]
+                        }
+                    },
+                    "RoomUnavailable": {
+                        "nicename": [
+                            "Room Unavailable",
+                            "Rooms Unavailable"
+                        ],
+                        "description": "The RoomUnavailable attribute of Block indicates whether a room is currently unavailable for booking, with example values showing that in a given scenario, only the first room is unavailable (True), while the subsequent four rooms are available (False, False, False, False).",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "Unavailable"
+                            ],
+                            "joins": [
+                                "Room.BlockFloor->Block.BlockFloor"
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Medication",
+                "nicename": [
+                    "Medication",
+                    "Medications"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Medication",
+                        "columns": [
+                            "Code"
+                        ]
+                    }
+                },
+                "reference": "{Code}",
+                "metrics": [],
+                "attributes": {
+                    "Name": {
+                        "source": {
+                            "table": "Medication",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Medication Name",
+                            "Medication Names"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Name attribute of Medication represents the unique identifier for each drug, such as 'Awakin', 'Procrastin-X', 'Thesisin', 'Melioraurin', and 'Crescavitin', which are designed to address various health conditions and improve patient outcomes."
+                    },
+                    "Brand": {
+                        "source": {
+                            "table": "Medication",
+                            "columns": [
+                                "Brand"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Brand",
+                            "Brands"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Brand attribute of Medication encompasses a diverse range of pharmaceutical companies, including innovative names like Foo Labs and Snafu Pharmaceuticals, as well as established entities such as Bar Laboratories and Baz Industries, each contributing unique products to the healthcare landscape. Notably, the brand 'X' represents a cutting-edge approach to medication development, further enriching the market."
+                    },
+                    "Description": {
+                        "source": {
+                            "table": "Medication",
+                            "columns": [
+                                "Description"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Medication Information",
+                            "Medication Informations"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "This medication is indicated for various conditions and may have specific usage guidelines; however, detailed information is currently not available (N/A, N/A, N/A, N/A, N/A)."
+                    }
+                },
+                "aggregable_attributes": {
+                    "PrescribesPhysicianSsn": {
+                        "nicename": [
+                            "Prescribes Physician Ssn",
+                            "Prescribes Physician Ssns"
+                        ],
+                        "description": "The PrescribesPhysicianSsn attribute of Medication represents the Social Security Number (SSN) of the physician who prescribed the medication, with example values including 555555555, 111111111, 999999999, 666666666, and 444444444. This attribute is crucial for identifying the prescribing physician in medical records and ensuring accurate tracking of prescriptions.",
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Prescribes.Medication->Medication.Code",
+                                "Prescribes.Physician->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PrescribesPatientInsuranceid": {
+                        "nicename": [
+                            "Prescribes Patient Insurance id",
+                            "Prescribes Patient Insurance IDs"
+                        ],
+                        "description": "The PrescribesPatientInsuranceid attribute of Medication represents the unique identifiers assigned to patients' insurance plans, ensuring accurate billing and coverage verification; for example, values such as 36546321, 68476213, 68421879, and 65465421 may be used to track different patients' insurance information.",
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "InsuranceID"
+                            ],
+                            "joins": [
+                                "Prescribes.Medication->Medication.Code",
+                                "Prescribes.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "PrescribesAppointmentNurseRegistered": {
+                        "nicename": [
+                            "Prescribes Appointment Nurse Registered",
+                            "Prescribes Appointment Nurses Registered"
+                        ],
+                        "description": "The PrescribesAppointmentNurseRegistered attribute of Medication indicates whether a registered nurse is authorized to prescribe the medication, with example values of [False, True, True] reflecting scenarios where a nurse may or may not have prescribing authority based on specific regulations or settings.",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Registered"
+                            ],
+                            "joins": [
+                                "Prescribes.Medication->Medication.Code",
+                                "Prescribes.Appointment->Appointment.AppointmentID",
+                                "Appointment.PrepNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PrescribesAppointmentNurseSsn": {
+                        "nicename": [
+                            "Prescribes Appointment Nurse Ssn",
+                            "Prescribes Appointment Nurses Ssn"
+                        ],
+                        "description": "The PrescribesAppointmentNurseSsn attribute of Medication identifies the Social Security Numbers of nurses responsible for prescribing medication, with example values including 222222220, 333333330, and 111111110.",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Prescribes.Medication->Medication.Code",
+                                "Prescribes.Appointment->Appointment.AppointmentID",
+                                "Appointment.PrepNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PrescribesPhysicianAffiliatedWithPrimaryaffiliation": {
+                        "nicename": [
+                            "Prescribes Physician Affiliated With Primary affiliation",
+                            "Prescribing Physicians Affiliated With Primary Affiliations"
+                        ],
+                        "description": "The PrescribesPhysicianAffiliatedWithPrimaryAffiliation attribute indicates whether the prescribing physician is affiliated with the primary healthcare organization, with example values including [True, True, True, True, True], signifying that all listed physicians have such affiliations.",
+                        "source": {
+                            "table": "Affiliated_With",
+                            "columns": [
+                                "PrimaryAffiliation"
+                            ],
+                            "joins": [
+                                "Prescribes.Medication->Medication.Code",
+                                "Prescribes.Physician->Physician.EmployeeID",
+                                "Affiliated_With.Physician->Physician.EmployeeID"
+                            ]
+                        },
+                        "isa": "boolean",
+                        "type": [
+                            "Categorical"
+                        ]
+                    },
+                    "PrescribesAppointmentNurseOnCallBlockcode": {
+                        "nicename": [
+                            "Prescribes Appointment Nurse On Call Blockcode",
+                            "Prescribes Appointment Nurses On Call Blockcodes"
+                        ],
+                        "description": "The PrescribesAppointmentNurseOnCallBlockcode attribute of Medication indicates the specific appointment scheduling codes for on-call nursing services, with example values including [2, 2, 3, 1, 1], which represent various levels of service availability and response times.",
+                        "source": {
+                            "table": "On_Call",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Prescribes.Medication->Medication.Code",
+                                "Prescribes.Appointment->Appointment.AppointmentID",
+                                "Appointment.PrepNurse->Nurse.EmployeeID",
+                                "On_Call.Nurse->Nurse.EmployeeID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "PrescribesPhysicianTrainedInProceduresCost": {
+                        "nicename": [
+                            "Prescribes Physician Trained In Procedures Cost",
+                            "Prescribing Physicians Trained In Procedures Costs"
+                        ],
+                        "description": "The PrescribesPhysicianTrainedInProceduresCost attribute of Medication reflects the financial investment required for a physician trained in specific procedures, with example values ranging from $25.00 for basic training to $10,000.00 for advanced specialization, including intermediate costs of $4,500.00, $4,899.00, and $5,600.00.",
+                        "source": {
+                            "table": "Procedures",
+                            "columns": [
+                                "Cost"
+                            ],
+                            "joins": [
+                                "Prescribes.Medication->Medication.Code",
+                                "Prescribes.Physician->Physician.EmployeeID",
+                                "Trained_In.Physician->Physician.EmployeeID",
+                                "Trained_In.Treatment->Procedures.Code"
+                            ]
+                        }
+                    },
+                    "PrescribesPatientStayRoomBlockcode": {
+                        "nicename": [
+                            "Prescribes Patient Stay Room Block code",
+                            "Prescribes Patient Stay Room Block codes"
+                        ],
+                        "description": "The PrescribesPatientStayRoomBlockcode attribute of Medication indicates the specific room block assignments for patients during their stay, with example values such as [1, 1, 3, 2, 3] representing different room block categories or designations within a healthcare facility.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Prescribes.Medication->Medication.Code",
+                                "Prescribes.Patient->Patient.SSN",
+                                "Stay.Patient->Patient.SSN",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "PrescribesPatientStayRoomUnavailable": {
+                        "nicename": [
+                            "Prescribes Patient Stay Room Unavailable",
+                            "Prescribes Patient Stay Rooms Unavailable"
+                        ],
+                        "description": "The PrescribesPatientStayRoomUnavailable attribute of Medication indicates whether a patient's prescribed medication is affected by the unavailability of their stay room, with example values showing that in most cases (False, False, False, False), the medication is not impacted, while in one instance (True), it is.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "Unavailable"
+                            ],
+                            "joins": [
+                                "Prescribes.Medication->Medication.Code",
+                                "Prescribes.Patient->Patient.SSN",
+                                "Stay.Patient->Patient.SSN",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Procedures",
+                "nicename": [
+                    "Procedure",
+                    "Procedures"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Procedures",
+                        "columns": [
+                            "Code"
+                        ]
+                    }
+                },
+                "reference": "{Code}",
+                "metrics": [],
+                "attributes": {
+                    "Name": {
+                        "source": {
+                            "table": "Procedures",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Procedure Name",
+                            "Procedure Names"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Name attribute of Procedures encompasses a diverse range of surgical interventions, such as 'Reversible Pancreomyoplasty', 'Complete Walletectomy', 'Reverse Rhinopodoplasty', 'Obfuscated Dermogastrotomy', and 'Follicular Demiectomy', each uniquely identifying specific medical techniques and their intended outcomes."
+                    },
+                    "Cost": {
+                        "source": {
+                            "table": "Procedures",
+                            "columns": [
+                                "Cost"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Cost",
+                            "Costs"
+                        ],
+                        "isa": "float",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Cost attribute of Procedures represents the financial expenditure associated with each procedure, with example values ranging from $3,750.00 to $10,000.00, including amounts such as $4,500.00, $4,899.00, and $5,600.00."
+                    }
+                },
+                "aggregable_attributes": {
+                    "TrainedInPhysicianPatientInsuranceid": {
+                        "nicename": [
+                            "Trained In Physician Patient Insurance id",
+                            "Trained In Physician Patient Insurance ids"
+                        ],
+                        "description": "The TrainedInPhysicianPatientInsuranceid attribute of Procedures represents unique identifiers for insurance plans associated with physician-patient interactions, with example values including [68421879, 68476213, 36546321, 65465421]. This attribute helps in tracking and managing insurance-related information for various medical procedures.",
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "InsuranceID"
+                            ],
+                            "joins": [
+                                "Trained_In.Treatment->Procedures.Code",
+                                "Trained_In.Physician->Physician.EmployeeID",
+                                "Patient.PCP->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "TrainedInPhysicianAppointmentNurseRegistered": {
+                        "nicename": [
+                            "Trained In Physician Appointment Nurse Registered",
+                            "Trained In Physician Appointment Nurses Registered"
+                        ],
+                        "description": "The TrainedInPhysicianAppointmentNurseRegistered attribute indicates whether the nurse is trained and registered to assist with physician appointments, with possible values of True (indicating the nurse is trained and registered), True (indicating another trained and registered nurse), or False (indicating the nurse is not trained or registered).",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Registered"
+                            ],
+                            "joins": [
+                                "Trained_In.Treatment->Procedures.Code",
+                                "Trained_In.Physician->Physician.EmployeeID",
+                                "Appointment.Physician->Physician.EmployeeID",
+                                "Appointment.PrepNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "TrainedInPhysicianAppointmentNurseSsn": {
+                        "nicename": [
+                            "Trained In Physician Appointment Nurse Ssn",
+                            "Trained In Physician Appointment Nurses Ssn"
+                        ],
+                        "description": "The TrainedInPhysicianAppointmentNurseSsn attribute of Procedures captures the Social Security Numbers (SSNs) of nurses who are trained to assist in physician appointments, with example values including [111111110, 222222220, 333333330]. This attribute ensures proper identification and tracking of qualified nursing personnel involved in patient care.",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Trained_In.Treatment->Procedures.Code",
+                                "Trained_In.Physician->Physician.EmployeeID",
+                                "Appointment.Physician->Physician.EmployeeID",
+                                "Appointment.PrepNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "TrainedInPhysicianSsn": {
+                        "nicename": [
+                            "Trained In Physician Ssn",
+                            "Trained In Physicians Ssn"
+                        ],
+                        "description": "The TrainedInPhysicianSsn attribute of Procedures represents the Social Security Numbers (SSNs) of physicians who are trained to perform specific medical procedures, with example values including [666666666, 555555555, 111111111, 222222222, 999999999]. This attribute ensures accurate tracking of qualified personnel involved in patient care.",
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Trained_In.Treatment->Procedures.Code",
+                                "Trained_In.Physician->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "TrainedInPhysicianAppointmentNurseOnCallBlockcode": {
+                        "nicename": [
+                            "Trained In Physician Appointment Nurse On Call Block code",
+                            "Trained In Physician Appointment Nurses On Call Block codes"
+                        ],
+                        "description": "The TrainedInPhysicianAppointmentNurseOnCallBlockcode attribute of Procedures indicates the level of training for nurses involved in physician appointments, with example values such as [3, 1, 1, 2, 3] representing varying degrees of expertise and readiness to assist in patient care.",
+                        "source": {
+                            "table": "On_Call",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Trained_In.Treatment->Procedures.Code",
+                                "Trained_In.Physician->Physician.EmployeeID",
+                                "Appointment.Physician->Physician.EmployeeID",
+                                "Appointment.PrepNurse->Nurse.EmployeeID",
+                                "On_Call.Nurse->Nurse.EmployeeID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "TrainedInPhysicianPatientStayRoomBlockcode": {
+                        "nicename": [
+                            "Trained In Physician Patient Stay Room Blockcode",
+                            "Trained In Physician Patient Stay Room Blockcodes"
+                        ],
+                        "description": "The TrainedInPhysicianPatientStayRoomBlockcode attribute of Procedures indicates the level of training a physician has received in managing patient stays, with example values such as [2, 1, 3, 2, 2] representing varying degrees of proficiency and experience in this area.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Trained_In.Treatment->Procedures.Code",
+                                "Trained_In.Physician->Physician.EmployeeID",
+                                "Patient.PCP->Physician.EmployeeID",
+                                "Stay.Patient->Patient.SSN",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "TrainedInPhysicianPatientStayRoomUnavailable": {
+                        "nicename": [
+                            "Trained In Physician Patient Stay Room Unavailable",
+                            "Trained In Physician Patient Stay Rooms Unavailable"
+                        ],
+                        "description": "The TrainedInPhysicianPatientStayRoomUnavailable attribute indicates whether a physician has received training to manage patient care when a stay room is unavailable, with example values reflecting various scenarios: [False, False, True, False, False], where 'True' signifies the physician is trained for such situations.",
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "Unavailable"
+                            ],
+                            "joins": [
+                                "Trained_In.Treatment->Procedures.Code",
+                                "Trained_In.Physician->Physician.EmployeeID",
+                                "Patient.PCP->Physician.EmployeeID",
+                                "Stay.Patient->Patient.SSN",
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "TrainedInPhysicianAffiliatedWithPrimaryaffiliation": {
+                        "nicename": [
+                            "Trained In Physician Affiliated With Primary affiliation",
+                            "Trained In Physicians Affiliated With Primary Affiliations"
+                        ],
+                        "description": "The TrainedInPhysicianAffiliatedWithPrimaryaffiliation attribute of Procedures indicates whether the physician performing the procedure is affiliated with the primary institution, with example values reflecting various scenarios: [True, True, False, True, True], where 'True' signifies affiliation and 'False' indicates a lack of affiliation.",
+                        "source": {
+                            "table": "Affiliated_With",
+                            "columns": [
+                                "PrimaryAffiliation"
+                            ],
+                            "joins": [
+                                "Trained_In.Treatment->Procedures.Code",
+                                "Trained_In.Physician->Physician.EmployeeID",
+                                "Affiliated_With.Physician->Physician.EmployeeID"
+                            ]
+                        },
+                        "isa": "boolean",
+                        "type": [
+                            "Categorical"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "Room",
+                "nicename": [
+                    "Room",
+                    "Rooms"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Room",
+                        "columns": [
+                            "RoomNumber"
+                        ]
+                    }
+                },
+                "reference": "{RoomNumber}",
+                "metrics": [],
+                "attributes": {
+                    "Roomtype": {
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "RoomType"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Room Type",
+                            "Room Types"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Roomtype attribute of a Room specifies the type of accommodation offered, with examples including various configurations such as 'Single', which indicates a room designed for one occupant."
+                    },
+                    "Blockcode": {
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Block Code",
+                            "Block Codes"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Blockcode attribute of Room is a numerical representation that categorizes the layout and structure of a space, with example values such as [3, 1, 2, 1, 1] indicating specific configurations and features within the room."
+                    },
+                    "Unavailable": {
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "Unavailable"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Availability",
+                            "Availabilities"
+                        ],
+                        "isa": "boolean",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Unavailable attribute of a Room indicates whether the room is currently booked or not, with values such as [False, False, True, False, False] representing a mix of availability, where 'True' signifies that the room is occupied and 'False' indicates it is available for booking."
+                    }
+                },
+                "aggregable_attributes": {
+                    "StayPatientInsuranceid": {
+                        "nicename": [
+                            "Stay Patient Insurance id",
+                            "Stay Patient Insurance ids"
+                        ],
+                        "description": "The StayPatientInsuranceid attribute of Room uniquely identifies patients' insurance records, with example values such as 36546321, 68421879, 68476213, and 65465421, ensuring accurate billing and insurance processing during their stay.",
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "InsuranceID"
+                            ],
+                            "joins": [
+                                "Stay.Room->Room.RoomNumber",
+                                "Stay.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "StayPatientPhysicianSsn": {
+                        "nicename": [
+                            "Stay Patient Physician Ssn",
+                            "Stay Patient Physicians Ssn"
+                        ],
+                        "description": "The StayPatientPhysicianSsn attribute of Room represents the Social Security Numbers (SSNs) of physicians responsible for patient care during their stay, with example values including 666666666, 999999999, 888888888, 333333333, and 111111111. This attribute ensures accurate tracking and management of physician assignments for each patient.",
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Stay.Room->Room.RoomNumber",
+                                "Stay.Patient->Patient.SSN",
+                                "Patient.PCP->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "StayUndergoesNurseRegistered": {
+                        "nicename": [
+                            "Stay Undergoes Nurse Registered",
+                            "Stay Undergoes Nurses Registered"
+                        ],
+                        "description": "The StayUndergoesNurseRegistered attribute of a Room indicates whether a registered nurse is present during a patient's stay, with possible values of True (indicating a nurse is available), False (indicating no nurse is present), and True (indicating a nurse is available again).",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Registered"
+                            ],
+                            "joins": [
+                                "Stay.Room->Room.RoomNumber",
+                                "Undergoes.Stay->Stay.StayID",
+                                "Undergoes.AssistingNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "StayUndergoesNurseSsn": {
+                        "nicename": [
+                            "Stay Undergoes Nurse Ssn",
+                            "Stay Undergoes Nurses Ssn"
+                        ],
+                        "description": "The StayUndergoesNurseSsn attribute of Room represents the Social Security Numbers of nurses assigned to patient care during their stay, with example values including 222222220, 333333330, and 111111110. This attribute ensures proper tracking and accountability of nursing staff involved in patient treatment.",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Stay.Room->Room.RoomNumber",
+                                "Undergoes.Stay->Stay.StayID",
+                                "Undergoes.AssistingNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "StayUndergoesProceduresCost": {
+                        "nicename": [
+                            "Stay Undergoes Procedures Cost",
+                            "Stay Undergoes Procedures Costs"
+                        ],
+                        "description": "The StayUndergoesProceduresCost attribute of a Room represents the additional costs incurred during a stay for various medical procedures, with example values ranging from $25.00 for minor treatments to $5600.00 for more extensive procedures, including amounts like $3750.00, $4500.00, and $4899.00 for intermediate services.",
+                        "source": {
+                            "table": "Procedures",
+                            "columns": [
+                                "Cost"
+                            ],
+                            "joins": [
+                                "Stay.Room->Room.RoomNumber",
+                                "Undergoes.Stay->Stay.StayID",
+                                "Undergoes.Procedures->Procedures.Code"
+                            ]
+                        }
+                    },
+                    "StayPatientPhysicianAffiliatedWithPrimaryaffiliation": {
+                        "nicename": [
+                            "Stay Patient Physician Affiliated With Primary affiliation",
+                            "Stay Patient Physicians Affiliated With Primary Affiliations"
+                        ],
+                        "description": "The StayPatientPhysicianAffiliatedWithPrimaryaffiliation attribute of a Room indicates whether the patient is associated with a physician who has a primary affiliation, with example values reflecting this status as [True, True, True, True, False], where 'True' signifies an active affiliation and 'False' indicates no such connection.",
+                        "source": {
+                            "table": "Affiliated_With",
+                            "columns": [
+                                "PrimaryAffiliation"
+                            ],
+                            "joins": [
+                                "Stay.Room->Room.RoomNumber",
+                                "Stay.Patient->Patient.SSN",
+                                "Patient.PCP->Physician.EmployeeID",
+                                "Affiliated_With.Physician->Physician.EmployeeID"
+                            ]
+                        },
+                        "isa": "boolean",
+                        "type": [
+                            "Categorical"
+                        ]
+                    },
+                    "StayUndergoesNurseOnCallBlockcode": {
+                        "nicename": [
+                            "Stay Undergoes Nurse On Call Blockcode",
+                            "Stay Undergoes Nurse On Call Blockcodes"
+                        ],
+                        "description": "The StayUndergoesNurseOnCallBlockcode attribute of Room indicates the level of nursing support required during a patient's stay, with example values such as [2, 1, 2, 3, 3] representing varying degrees of on-call nursing availability and response times tailored to patient needs.",
+                        "source": {
+                            "table": "On_Call",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Stay.Room->Room.RoomNumber",
+                                "Undergoes.Stay->Stay.StayID",
+                                "Undergoes.AssistingNurse->Nurse.EmployeeID",
+                                "On_Call.Nurse->Nurse.EmployeeID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "Stay",
+                "nicename": [
+                    "Stay",
+                    "Stays"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Stay",
+                        "columns": [
+                            "StayID"
+                        ]
+                    }
+                },
+                "reference": "{StayID}",
+                "metrics": [],
+                "attributes": {
+                    "Staystart": {
+                        "source": {
+                            "table": "Stay",
+                            "columns": [
+                                "StayStart"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Stay Start Date",
+                            "Stay Start Dates"
+                        ],
+                        "isa": "timestamp",
+                        "type": [
+                            "Datetime"
+                        ],
+                        "description": "The Staystart attribute of Stay indicates the specific start dates for a stay, with example values including May 1, 2008, May 2, 2008, and May 3, 2008, each representing the beginning of a distinct stay period."
+                    },
+                    "Stayend": {
+                        "source": {
+                            "table": "Stay",
+                            "columns": [
+                                "StayEnd"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Check-out Date",
+                            "Check-out Dates"
+                        ],
+                        "isa": "timestamp",
+                        "type": [
+                            "Datetime"
+                        ],
+                        "description": "The Stayend attribute of Stay represents the end date and time of a stay, indicating when a guest checks out; for example, it could be set to values like May 4, 2008, May 14, 2008, or May 3, 2008."
+                    },
+                    "PatientName": {
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": [
+                                "Stay.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "PatientAddress": {
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "Address"
+                            ],
+                            "joins": [
+                                "Stay.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "PatientPhone": {
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "Phone"
+                            ],
+                            "joins": [
+                                "Stay.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "PatientInsuranceid": {
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "InsuranceID"
+                            ],
+                            "joins": [
+                                "Stay.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "RoomRoomtype": {
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "RoomType"
+                            ],
+                            "joins": [
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "RoomBlockcode": {
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "RoomUnavailable": {
+                        "source": {
+                            "table": "Room",
+                            "columns": [
+                                "Unavailable"
+                            ],
+                            "joins": [
+                                "Stay.Room->Room.RoomNumber"
+                            ]
+                        }
+                    },
+                    "PhysicianName": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": [
+                                "Stay.Patient->Patient.SSN",
+                                "Patient.PCP->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PhysicianPosition": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "Position"
+                            ],
+                            "joins": [
+                                "Stay.Patient->Patient.SSN",
+                                "Patient.PCP->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "PhysicianSsn": {
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Stay.Patient->Patient.SSN",
+                                "Patient.PCP->Physician.EmployeeID"
+                            ]
+                        }
+                    }
+                },
+                "aggregable_attributes": {
+                    "UndergoesPatientInsuranceid": {
+                        "nicename": [
+                            "Undergoes Patient Insurance id",
+                            "Undergoes Patient Insurance ids"
+                        ],
+                        "description": "The UndergoesPatientInsuranceid attribute of Stay represents unique identifiers for patient insurance records, with example values including 68476213, 36546321, 65465421, and 68421879. This attribute is essential for linking patient stays to their respective insurance information for billing and administrative purposes.",
+                        "source": {
+                            "table": "Patient",
+                            "columns": [
+                                "InsuranceID"
+                            ],
+                            "joins": [
+                                "Undergoes.Stay->Stay.StayID",
+                                "Undergoes.Patient->Patient.SSN"
+                            ]
+                        }
+                    },
+                    "UndergoesNurseRegistered": {
+                        "nicename": [
+                            "Undergoes Nurse Registered",
+                            "Undergoes Nurses Registered"
+                        ],
+                        "description": "The UndergoesNurseRegistered attribute of Stay indicates whether a patient has received care from a registered nurse during their stay, with possible values of True (indicating care was provided), True (indicating care was provided), and False (indicating no care was provided).",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "Registered"
+                            ],
+                            "joins": [
+                                "Undergoes.Stay->Stay.StayID",
+                                "Undergoes.AssistingNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "UndergoesNurseSsn": {
+                        "nicename": [
+                            "Undergoes Nurse Ssn",
+                            "Undergoes Nurse Ssns"
+                        ],
+                        "description": "The UndergoesNurseSsn attribute of Stay represents the social security numbers of nurses involved in patient care, with example values including 111111110, 333333330, and 222222220. This attribute is essential for tracking and managing nursing staff assignments within the healthcare system.",
+                        "source": {
+                            "table": "Nurse",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Undergoes.Stay->Stay.StayID",
+                                "Undergoes.AssistingNurse->Nurse.EmployeeID"
+                            ]
+                        }
+                    },
+                    "UndergoesProceduresCost": {
+                        "nicename": [
+                            "Undergoes Procedures Cost",
+                            "Undergoes Procedures Costs"
+                        ],
+                        "description": "The UndergoesProceduresCost attribute of Stay represents the total expenses incurred for medical procedures during a patient's stay, with example values ranging from $25.00 for minor interventions to $10,000.00 for more complex treatments, including amounts like $1,500.00, $5,600.00, and $4,500.00 for various procedures.",
+                        "source": {
+                            "table": "Procedures",
+                            "columns": [
+                                "Cost"
+                            ],
+                            "joins": [
+                                "Undergoes.Stay->Stay.StayID",
+                                "Undergoes.Procedures->Procedures.Code"
+                            ]
+                        }
+                    },
+                    "UndergoesPhysicianSsn": {
+                        "nicename": [
+                            "Undergoes Physician Ssn",
+                            "Undergoes Physician Ssns"
+                        ],
+                        "description": "The UndergoesPhysicianSsn attribute of Stay represents the Social Security Numbers (SSNs) of physicians involved in a patient's care, with example values including 111111111, 888888888, 222222222, 999999999, and 666666666. This attribute is crucial for identifying and tracking the healthcare providers associated with a patient's treatment.",
+                        "source": {
+                            "table": "Physician",
+                            "columns": [
+                                "SSN"
+                            ],
+                            "joins": [
+                                "Undergoes.Stay->Stay.StayID",
+                                "Undergoes.Physician->Physician.EmployeeID"
+                            ]
+                        }
+                    },
+                    "UndergoesNurseOnCallBlockcode": {
+                        "nicename": [
+                            "Undergoes Nurse On Call Block code",
+                            "Undergoes Nurses On Call Block codes"
+                        ],
+                        "description": "The UndergoesNurseOnCallBlockcode attribute of Stay indicates the frequency of nurse on-call services required during a patient's stay, with example values such as [2, 3, 1, 1, 2] representing varying levels of on-call support needed across different time periods or shifts.",
+                        "source": {
+                            "table": "On_Call",
+                            "columns": [
+                                "BlockCode"
+                            ],
+                            "joins": [
+                                "Undergoes.Stay->Stay.StayID",
+                                "Undergoes.AssistingNurse->Nurse.EmployeeID",
+                                "On_Call.Nurse->Nurse.EmployeeID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "UndergoesPhysicianAffiliatedWithPrimaryaffiliation": {
+                        "nicename": [
+                            "Undergoes Physician Affiliated With Primary affiliation",
+                            "Undergoes Physicians Affiliated With Primary Affiliations"
+                        ],
+                        "description": "The UndergoesPhysicianAffiliatedWithPrimaryaffiliation attribute of Stay indicates whether the patient is receiving care from a physician who is affiliated with their primary healthcare provider, with example values reflecting various scenarios: [True, True, True, False, True].",
+                        "source": {
+                            "table": "Affiliated_With",
+                            "columns": [
+                                "PrimaryAffiliation"
+                            ],
+                            "joins": [
+                                "Undergoes.Stay->Stay.StayID",
+                                "Undergoes.Physician->Physician.EmployeeID",
+                                "Affiliated_With.Physician->Physician.EmployeeID"
+                            ]
+                        },
+                        "isa": "boolean",
+                        "type": [
+                            "Categorical"
+                        ]
+                    }
+                }
+            }
+        ]
+    }
+}

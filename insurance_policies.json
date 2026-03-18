@@ -1,0 +1,923 @@
+{
+    "rid": "insurance_policies",
+    "name": "Insurance Policies",
+    "description": "This information provides an overview of insurance claims made by customers using their insurance policies, the settlements on those claims, and the payments made on those settlements.",
+    "schema_version": 3.0,
+    "data_source": {
+        "type": "sqlite",
+        "connection_string": "/home/cameron/spark-3.5.1-bin-hadoop3/local_databases/insurance_policies.sqlite",
+        "joins": [
+            {
+                "name": "Settlements.Claim_ID->Claims.Claim_ID",
+                "from_table": "Settlements",
+                "from_column": "Claim_ID",
+                "to_table": "Claims",
+                "to_column": "Claim_ID",
+                "type": "integer"
+            },
+            {
+                "name": "Customer_Policies.Customer_ID->Customers.Customer_ID",
+                "from_table": "Customer_Policies",
+                "from_column": "Customer_ID",
+                "to_table": "Customers",
+                "to_column": "Customer_ID",
+                "type": "integer"
+            },
+            {
+                "name": "Claims.Policy_ID->Customer_Policies.Policy_ID",
+                "from_table": "Claims",
+                "from_column": "Policy_ID",
+                "to_table": "Customer_Policies",
+                "to_column": "Policy_ID",
+                "type": "integer"
+            },
+            {
+                "name": "Payments.Settlement_ID->Settlements.Settlement_ID",
+                "from_table": "Payments",
+                "from_column": "Settlement_ID",
+                "to_table": "Settlements",
+                "to_column": "Settlement_ID",
+                "type": "integer"
+            }
+        ]
+    },
+    "ontology": {
+        "entities": [
+            {
+                "name": "Claims",
+                "nicename": [
+                    "Claim",
+                    "Claims"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Claims",
+                        "columns": [
+                            "Claim_ID"
+                        ]
+                    }
+                },
+                "reference": "{Claim_ID}",
+                "metrics": [],
+                "attributes": {
+                    "DateClaimMade": {
+                        "source": {
+                            "table": "Claims",
+                            "columns": [
+                                "Date_Claim_Made"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Claim Date",
+                            "Claim Dates"
+                        ],
+                        "isa": "date",
+                        "type": [
+                            "Datetime"
+                        ],
+                        "description": "The DateClaimMade attribute of Claims represents the specific date on which a claim was filed, with example values including July 13, 2018, October 21, 2017, May 3, 2017, December 18, 2016, and August 3, 2017. This attribute is crucial for tracking the timeline of claims and their processing."
+                    },
+                    "DateClaimSettled": {
+                        "source": {
+                            "table": "Claims",
+                            "columns": [
+                                "Date_Claim_Settled"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Claim Settlement Date",
+                            "Claim Settlement Dates"
+                        ],
+                        "isa": "date",
+                        "type": [
+                            "Datetime"
+                        ],
+                        "description": "The DateClaimSettled attribute of Claims represents the specific date on which a claim was resolved, with example values including November 3, 2017, September 4, 2017, November 19, 2017, January 11, 2018, and February 20, 2018. This date is crucial for tracking the timeline of claim processing and settlement."
+                    },
+                    "AmountClaimed": {
+                        "source": {
+                            "table": "Claims",
+                            "columns": [
+                                "Amount_Claimed"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Claim Amount",
+                            "Claim Amounts"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The AmountClaimed attribute of Claims represents the total monetary value being requested for reimbursement, with example values including 3326, 83703, 43708, 41078, and 43884. This attribute is crucial for assessing the financial impact of each claim."
+                    },
+                    "AmountSettled": {
+                        "source": {
+                            "table": "Claims",
+                            "columns": [
+                                "Amount_Settled"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Settlement Amount",
+                            "Settlement Amounts"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The AmountSettled attribute of Claims represents the total monetary compensation awarded to claimants, with example values including 1636, 1638, 1637, 1570, and 1050, reflecting various settlement amounts based on the specifics of each case."
+                    },
+                    "CustomerPoliciesPolicyTypeCode": {
+                        "source": {
+                            "table": "Customer_Policies",
+                            "columns": [
+                                "Policy_Type_Code"
+                            ],
+                            "joins": [
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID"
+                            ]
+                        }
+                    },
+                    "CustomerPoliciesStartDate": {
+                        "source": {
+                            "table": "Customer_Policies",
+                            "columns": [
+                                "Start_Date"
+                            ],
+                            "joins": [
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID"
+                            ]
+                        }
+                    },
+                    "CustomerPoliciesEndDate": {
+                        "source": {
+                            "table": "Customer_Policies",
+                            "columns": [
+                                "End_Date"
+                            ],
+                            "joins": [
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID"
+                            ]
+                        }
+                    },
+                    "CustomersCustomerDetails": {
+                        "source": {
+                            "table": "Customers",
+                            "columns": [
+                                "Customer_Details"
+                            ],
+                            "joins": [
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID",
+                                "Customer_Policies.Customer_ID->Customers.Customer_ID"
+                            ]
+                        }
+                    }
+                },
+                "aggregable_attributes": {
+                    "SettlementsAmountClaimed": {
+                        "nicename": [
+                            "Settlements Amount Claimed",
+                            "Settlements Amounts Claimed"
+                        ],
+                        "description": "The SettlementsAmountClaimed attribute of Claims represents the total monetary amounts requested for settlements, with example values including 57,669, 38,543, 8,634, 30,954, and 82,506. This attribute helps in assessing the financial implications of various claims within the dataset.",
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Amount_Claimed"
+                            ],
+                            "joins": [
+                                "Settlements.Claim_ID->Claims.Claim_ID"
+                            ]
+                        }
+                    },
+                    "SettlementsAmountSettled": {
+                        "nicename": [
+                            "Settlements Amount Settled",
+                            "Settlements Amounts Settled"
+                        ],
+                        "description": "The SettlementsAmountSettled attribute of Claims represents the total amounts settled for various claims, with example values including 1516, 1805, 1262, 930, and 1698, reflecting the diverse financial resolutions achieved.",
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Amount_Settled"
+                            ],
+                            "joins": [
+                                "Settlements.Claim_ID->Claims.Claim_ID"
+                            ]
+                        }
+                    },
+                    "SettlementsCustomerPolicyId": {
+                        "nicename": [
+                            "Settlements Customer Policy Id",
+                            "Settlements Customer Policy IDs"
+                        ],
+                        "description": "The SettlementsCustomerPolicyId attribute of Claims uniquely identifies customer policies associated with settlements, with example values including 359, 943, 617, 727, and 678. This attribute is essential for tracking and managing claims related to specific customer policies.",
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Customer_Policy_ID"
+                            ],
+                            "joins": [
+                                "Settlements.Claim_ID->Claims.Claim_ID"
+                            ]
+                        }
+                    },
+                    "SettlementsPaymentsPaymentId": {
+                        "nicename": [
+                            "Settlements Payments Payment Id",
+                            "Settlements Payments Payment IDs"
+                        ],
+                        "description": "The SettlementsPaymentsPaymentId attribute of Claims represents unique identifiers for specific payment transactions, with example values including 886, 983, 484, 754, and 435. This attribute is essential for tracking and managing individual payment records within the claims process.",
+                        "source": {
+                            "table": "Payments",
+                            "columns": [
+                                "Payment_ID"
+                            ],
+                            "joins": [
+                                "Settlements.Claim_ID->Claims.Claim_ID",
+                                "Payments.Settlement_ID->Settlements.Settlement_ID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "SettlementsPaymentsAmountPayment": {
+                        "nicename": [
+                            "Settlements Payments Amount Payment",
+                            "Settlements Payments Amount Payments"
+                        ],
+                        "description": "The SettlementsPaymentsAmountPayment attribute of Claims represents the total payment amounts made in settlements, with example values including 123255, 177130, 235893, 38324, and 71246, reflecting the diverse financial outcomes associated with various claims.",
+                        "source": {
+                            "table": "Payments",
+                            "columns": [
+                                "Amount_Payment"
+                            ],
+                            "joins": [
+                                "Settlements.Claim_ID->Claims.Claim_ID",
+                                "Payments.Settlement_ID->Settlements.Settlement_ID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "Customer Policies",
+                "nicename": [
+                    "Customer Policy",
+                    "Customer Policies"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Customer_Policies",
+                        "columns": [
+                            "Policy_ID"
+                        ]
+                    }
+                },
+                "reference": "{Policy_ID}",
+                "metrics": [],
+                "attributes": {
+                    "PolicyTypeCode": {
+                        "source": {
+                            "table": "Customer_Policies",
+                            "columns": [
+                                "Policy_Type_Code"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Policy Type",
+                            "Policy Types"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The PolicyTypeCode attribute categorizes customer policies into specific types, such as 'Property', 'Car', 'Life', and 'Travel', allowing for streamlined management and analysis of various insurance offerings. For instance, a customer may hold multiple policies, including 'Car' and 'Life', each identified by its respective PolicyTypeCode."
+                    },
+                    "StartDate": {
+                        "source": {
+                            "table": "Customer_Policies",
+                            "columns": [
+                                "Start_Date"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Effective Date",
+                            "Effective Dates"
+                        ],
+                        "isa": "date",
+                        "type": [
+                            "Datetime"
+                        ],
+                        "description": "The StartDate attribute of Customer Policies indicates the date on which the policy becomes effective, with example values such as May 23, 2016, December 13, 2017, April 24, 2017, December 25, 2016, and January 20, 2017."
+                    },
+                    "EndDate": {
+                        "source": {
+                            "table": "Customer_Policies",
+                            "columns": [
+                                "End_Date"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Expiration Date",
+                            "Expiration Dates"
+                        ],
+                        "isa": "date",
+                        "type": [
+                            "Datetime"
+                        ],
+                        "description": "The EndDate attribute of Customer Policies indicates the expiration date of the policy, with example values such as December 11, 2017, December 9, 2017, January 5, 2018, November 23, 2017, and February 11, 2018, reflecting the various timelines for policy validity."
+                    },
+                    "CustomersCustomerDetails": {
+                        "source": {
+                            "table": "Customers",
+                            "columns": [
+                                "Customer_Details"
+                            ],
+                            "joins": [
+                                "Customer_Policies.Customer_ID->Customers.Customer_ID"
+                            ]
+                        }
+                    }
+                },
+                "aggregable_attributes": {
+                    "ClaimsAmountClaimed": {
+                        "nicename": [
+                            "Claims Amount Claimed",
+                            "Claims Amounts Claimed"
+                        ],
+                        "description": "The ClaimsAmountClaimed attribute of Customer Policies represents the total monetary value claimed by customers for various insurance claims, with example values including amounts such as 35824, 49743, 43884, 38280, and 10209. This attribute helps in assessing the financial impact of claims on the insurance portfolio.",
+                        "source": {
+                            "table": "Claims",
+                            "columns": [
+                                "Amount_Claimed"
+                            ],
+                            "joins": [
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID"
+                            ]
+                        }
+                    },
+                    "ClaimsAmountSettled": {
+                        "nicename": [
+                            "Claims Amount Settled",
+                            "Claims Amounts Settled"
+                        ],
+                        "description": "The ClaimsAmountSettled attribute of Customer Policies represents the total monetary value of claims that have been successfully resolved for each policyholder, with example amounts including 1636, 1189, 1353, 1652, and 1570. This attribute provides insight into the financial impact of claims on customer accounts.",
+                        "source": {
+                            "table": "Claims",
+                            "columns": [
+                                "Amount_Settled"
+                            ],
+                            "joins": [
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID"
+                            ]
+                        }
+                    },
+                    "ClaimsSettlementsAmountClaimed": {
+                        "nicename": [
+                            "Claims Settlements Amount Claimed",
+                            "Claims Settlements Amounts Claimed"
+                        ],
+                        "description": "The ClaimsSettlementsAmountClaimed attribute of Customer Policies represents the total monetary amounts claimed by customers for settlements, with example values including 8634, 16603, 37302, 62680, and 24055. This attribute helps in assessing the financial impact of claims on the insurance portfolio.",
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Amount_Claimed"
+                            ],
+                            "joins": [
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID",
+                                "Settlements.Claim_ID->Claims.Claim_ID"
+                            ]
+                        }
+                    },
+                    "ClaimsSettlementsAmountSettled": {
+                        "nicename": [
+                            "Claims Settlements Amount Settled",
+                            "Claims Settlements Amounts Settled"
+                        ],
+                        "description": "The ClaimsSettlementsAmountSettled attribute of Customer Policies represents the total amounts settled for claims, with example values including 1676, 1767, 1737, 1805, and 1181, reflecting the diverse financial resolutions provided to policyholders.",
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Amount_Settled"
+                            ],
+                            "joins": [
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID",
+                                "Settlements.Claim_ID->Claims.Claim_ID"
+                            ]
+                        }
+                    },
+                    "ClaimsSettlementsCustomerPolicyId": {
+                        "nicename": [
+                            "Claims Settlements Customer Policy Id",
+                            "Claims Settlements Customer Policy IDs"
+                        ],
+                        "description": "The ClaimsSettlementsCustomerPolicyId attribute represents unique identifiers for customer policies associated with claims settlements, such as 678, 359, 590, 419, and 638, ensuring accurate tracking and management of each policy's claims history.",
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Customer_Policy_ID"
+                            ],
+                            "joins": [
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID",
+                                "Settlements.Claim_ID->Claims.Claim_ID"
+                            ]
+                        }
+                    },
+                    "ClaimsSettlementsPaymentsPaymentId": {
+                        "nicename": [
+                            "Claims Settlements Payments Payment Id",
+                            "Claims Settlements Payments Payment Ids"
+                        ],
+                        "description": "The ClaimsSettlementsPaymentsPaymentId attribute of Customer Policies uniquely identifies each payment associated with claims settlements, with example values including 779, 912, 484, 559, and 542.",
+                        "source": {
+                            "table": "Payments",
+                            "columns": [
+                                "Payment_ID"
+                            ],
+                            "joins": [
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID",
+                                "Settlements.Claim_ID->Claims.Claim_ID",
+                                "Payments.Settlement_ID->Settlements.Settlement_ID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "ClaimsSettlementsPaymentsAmountPayment": {
+                        "nicename": [
+                            "Claims Settlements Payments Amount Payment",
+                            "Claims Settlements Payments Amounts Payments"
+                        ],
+                        "description": "The ClaimsSettlementsPaymentsAmountPayment attribute of Customer Policies represents the total amounts disbursed for claims settlements, with example values including 319142, 407235, 172309, 456098, and 123255, reflecting the diverse financial transactions associated with policyholder claims.",
+                        "source": {
+                            "table": "Payments",
+                            "columns": [
+                                "Amount_Payment"
+                            ],
+                            "joins": [
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID",
+                                "Settlements.Claim_ID->Claims.Claim_ID",
+                                "Payments.Settlement_ID->Settlements.Settlement_ID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "Customers",
+                "nicename": [
+                    "Customer",
+                    "Customers"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Customers",
+                        "columns": [
+                            "Customer_ID"
+                        ]
+                    }
+                },
+                "reference": "{Customer_ID}",
+                "metrics": [],
+                "attributes": {
+                    "CustomerDetails": {
+                        "source": {
+                            "table": "Customers",
+                            "columns": [
+                                "Customer_Details"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Customer Name",
+                            "Customer Names"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The CustomerDetails attribute captures essential information about customers, including their names and titles, as exemplified by entries such as 'Sydnie Friesen', 'Mrs. Hanna Willms', 'America Jaskolski', 'Lauriane Ferry PhD', and 'Mrs. Lilly Graham III'."
+                    }
+                },
+                "aggregable_attributes": {
+                    "CustomerPoliciesClaimsAmountClaimed": {
+                        "nicename": [
+                            "Customer Policies Claims Amount Claimed",
+                            "Customer Policies Claims Amounts Claimed"
+                        ],
+                        "description": "The CustomerPoliciesClaimsAmountClaimed attribute represents the total amount claimed by customers for various policies, with example values including 79134, 83703, 35824, 69696, and 43708. This attribute helps in assessing the financial impact of claims on customer accounts.",
+                        "source": {
+                            "table": "Claims",
+                            "columns": [
+                                "Amount_Claimed"
+                            ],
+                            "joins": [
+                                "Customer_Policies.Customer_ID->Customers.Customer_ID",
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID"
+                            ]
+                        }
+                    },
+                    "CustomerPoliciesClaimsAmountSettled": {
+                        "nicename": [
+                            "Customer Policies Claims Amount Settled",
+                            "Customer Policies Claims Amounts Settled"
+                        ],
+                        "description": "The CustomerPoliciesClaimsAmountSettled attribute represents the total amount settled for claims made by customers, with example values including 1639, 1353, 1638, 1372, and 930, indicating the varying financial resolutions across different customer policies.",
+                        "source": {
+                            "table": "Claims",
+                            "columns": [
+                                "Amount_Settled"
+                            ],
+                            "joins": [
+                                "Customer_Policies.Customer_ID->Customers.Customer_ID",
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID"
+                            ]
+                        }
+                    },
+                    "CustomerPoliciesClaimsSettlementsAmountClaimed": {
+                        "nicename": [
+                            "Customer Policies Claims Settlements Amount Claimed",
+                            "Customer Policies Claims Settlements Amounts Claimed"
+                        ],
+                        "description": "The CustomerPoliciesClaimsSettlementsAmountClaimed attribute represents the total amount claimed by customers for policy settlements, with example values including 32079, 56850, 20569, 24055, and 82506, reflecting the diverse range of claims submitted.",
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Amount_Claimed"
+                            ],
+                            "joins": [
+                                "Customer_Policies.Customer_ID->Customers.Customer_ID",
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID",
+                                "Settlements.Claim_ID->Claims.Claim_ID"
+                            ]
+                        }
+                    },
+                    "CustomerPoliciesClaimsSettlementsAmountSettled": {
+                        "nicename": [
+                            "Customer Policies Claims Settlements Amount Settled",
+                            "Customer Policies Claims Settlements Amounts Settled"
+                        ],
+                        "description": "The CustomerPoliciesClaimsSettlementsAmountSettled attribute represents the total amounts settled for claims by customers, with example values including 1676, 1885, 930, 1698, and 1508, reflecting the diverse financial outcomes of various claims processed.",
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Amount_Settled"
+                            ],
+                            "joins": [
+                                "Customer_Policies.Customer_ID->Customers.Customer_ID",
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID",
+                                "Settlements.Claim_ID->Claims.Claim_ID"
+                            ]
+                        }
+                    },
+                    "CustomerPoliciesClaimsSettlementsCustomerPolicyId": {
+                        "nicename": [
+                            "Customer Policies Claims Settlements Customer Policy Id",
+                            "Customer Policies Claims Settlements Customer Policy Ids"
+                        ],
+                        "description": "The CustomerPoliciesClaimsSettlementsCustomerPolicyId attribute uniquely identifies customer policies associated with claims settlements, with example values including 839, 359, 536, 515, and 805. This attribute ensures accurate tracking and management of claims related to specific customer policies.",
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Customer_Policy_ID"
+                            ],
+                            "joins": [
+                                "Customer_Policies.Customer_ID->Customers.Customer_ID",
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID",
+                                "Settlements.Claim_ID->Claims.Claim_ID"
+                            ]
+                        }
+                    },
+                    "CustomerPoliciesClaimsSettlementsPaymentsPaymentId": {
+                        "nicename": [
+                            "Customer Policies Claims Settlements Payments Payment Id",
+                            "Customer Policies Claims Settlements Payments Payment IDs"
+                        ],
+                        "description": "The CustomerPoliciesClaimsSettlementsPaymentsPaymentId attribute uniquely identifies payment transactions associated with customer policies and claims settlements, with example values including 754, 774, 498, 484, and 983.",
+                        "source": {
+                            "table": "Payments",
+                            "columns": [
+                                "Payment_ID"
+                            ],
+                            "joins": [
+                                "Customer_Policies.Customer_ID->Customers.Customer_ID",
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID",
+                                "Settlements.Claim_ID->Claims.Claim_ID",
+                                "Payments.Settlement_ID->Settlements.Settlement_ID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "CustomerPoliciesClaimsSettlementsPaymentsAmountPayment": {
+                        "nicename": [
+                            "Customer Policies Claims Settlements Payments Amount Payment",
+                            "Customer Policies Claims Settlements Payments Amounts Payments"
+                        ],
+                        "description": "The CustomerPoliciesClaimsSettlementsPaymentsAmountPayment attribute represents the total payment amounts associated with claims settlements for customers, with example values including 38324, 172309, 407235, 448613, and 7343. This attribute helps in tracking the financial transactions related to policy claims.",
+                        "source": {
+                            "table": "Payments",
+                            "columns": [
+                                "Amount_Payment"
+                            ],
+                            "joins": [
+                                "Customer_Policies.Customer_ID->Customers.Customer_ID",
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID",
+                                "Settlements.Claim_ID->Claims.Claim_ID",
+                                "Payments.Settlement_ID->Settlements.Settlement_ID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "Settlements",
+                "nicename": [
+                    "Settlement",
+                    "Settlements"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Settlements",
+                        "columns": [
+                            "Settlement_ID"
+                        ]
+                    }
+                },
+                "reference": "{Settlement_ID}",
+                "metrics": [],
+                "attributes": {
+                    "DateClaimMade": {
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Date_Claim_Made"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Claim Date",
+                            "Claim Dates"
+                        ],
+                        "isa": "date",
+                        "type": [
+                            "Datetime"
+                        ],
+                        "description": "The DateClaimMade attribute of Settlements represents the specific date on which a claim was initiated, with example values including May 19, 2017, September 22, 2017, April 18, 2017, April 14, 2017, and March 29, 2017. This date is crucial for tracking the timeline of the settlement process."
+                    },
+                    "DateClaimSettled": {
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Date_Claim_Settled"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Settlement Date",
+                            "Settlement Dates"
+                        ],
+                        "isa": "date",
+                        "type": [
+                            "Datetime"
+                        ],
+                        "description": "The DateClaimSettled attribute of Settlements indicates the specific date on which a claim was resolved, with example values including February 20, 2018, November 15, 2017, and October 6, 2017, reflecting various settlement dates such as [datetime.date(2018, 2, 20), datetime.date(2018, 2, 20), datetime.date(2017, 11, 15), datetime.date(2017, 10, 6), datetime.date(2018, 2, 20)]."
+                    },
+                    "AmountClaimed": {
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Amount_Claimed"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Claim Amount",
+                            "Claim Amounts"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The AmountClaimed attribute of Settlements represents the total monetary value sought by claimants, with example values including 62,680, 57,669, 38,543, 3,864, and 37,302, reflecting a range of claims in various settlement cases."
+                    },
+                    "AmountSettled": {
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Amount_Settled"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Settlement Amount",
+                            "Settlement Amounts"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The AmountSettled attribute of Settlements represents the total monetary value agreed upon in a settlement, with example values including 1262, 1516, 1767, 930, and 1427, reflecting the diverse financial outcomes of various settlement agreements."
+                    },
+                    "CustomerPolicyId": {
+                        "source": {
+                            "table": "Settlements",
+                            "columns": [
+                                "Customer_Policy_ID"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Customer Policy ID",
+                            "Customer Policy IDs"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The CustomerPolicyId attribute of Settlements uniquely identifies the insurance policies associated with customer transactions, with example values including 133, 564, 805, 678, and 943."
+                    },
+                    "ClaimsDateClaimMade": {
+                        "source": {
+                            "table": "Claims",
+                            "columns": [
+                                "Date_Claim_Made"
+                            ],
+                            "joins": [
+                                "Settlements.Claim_ID->Claims.Claim_ID"
+                            ]
+                        }
+                    },
+                    "ClaimsDateClaimSettled": {
+                        "source": {
+                            "table": "Claims",
+                            "columns": [
+                                "Date_Claim_Settled"
+                            ],
+                            "joins": [
+                                "Settlements.Claim_ID->Claims.Claim_ID"
+                            ]
+                        }
+                    },
+                    "ClaimsAmountClaimed": {
+                        "source": {
+                            "table": "Claims",
+                            "columns": [
+                                "Amount_Claimed"
+                            ],
+                            "joins": [
+                                "Settlements.Claim_ID->Claims.Claim_ID"
+                            ]
+                        }
+                    },
+                    "ClaimsAmountSettled": {
+                        "source": {
+                            "table": "Claims",
+                            "columns": [
+                                "Amount_Settled"
+                            ],
+                            "joins": [
+                                "Settlements.Claim_ID->Claims.Claim_ID"
+                            ]
+                        }
+                    },
+                    "CustomerPoliciesPolicyTypeCode": {
+                        "source": {
+                            "table": "Customer_Policies",
+                            "columns": [
+                                "Policy_Type_Code"
+                            ],
+                            "joins": [
+                                "Settlements.Claim_ID->Claims.Claim_ID",
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID"
+                            ]
+                        }
+                    },
+                    "CustomerPoliciesStartDate": {
+                        "source": {
+                            "table": "Customer_Policies",
+                            "columns": [
+                                "Start_Date"
+                            ],
+                            "joins": [
+                                "Settlements.Claim_ID->Claims.Claim_ID",
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID"
+                            ]
+                        }
+                    },
+                    "CustomerPoliciesEndDate": {
+                        "source": {
+                            "table": "Customer_Policies",
+                            "columns": [
+                                "End_Date"
+                            ],
+                            "joins": [
+                                "Settlements.Claim_ID->Claims.Claim_ID",
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID"
+                            ]
+                        }
+                    },
+                    "CustomersCustomerDetails": {
+                        "source": {
+                            "table": "Customers",
+                            "columns": [
+                                "Customer_Details"
+                            ],
+                            "joins": [
+                                "Settlements.Claim_ID->Claims.Claim_ID",
+                                "Claims.Policy_ID->Customer_Policies.Policy_ID",
+                                "Customer_Policies.Customer_ID->Customers.Customer_ID"
+                            ]
+                        }
+                    }
+                },
+                "aggregable_attributes": {
+                    "PaymentsPaymentId": {
+                        "nicename": [
+                            "Payments Payment Id",
+                            "Payments Payment Ids"
+                        ],
+                        "description": "The PaymentsPaymentId attribute of Settlements uniquely identifies each payment transaction, with example values including 779, 912, 435, 484, and 739, ensuring accurate tracking and reconciliation of financial activities.",
+                        "source": {
+                            "table": "Payments",
+                            "columns": [
+                                "Payment_ID"
+                            ],
+                            "joins": [
+                                "Payments.Settlement_ID->Settlements.Settlement_ID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "PaymentsAmountPayment": {
+                        "nicename": [
+                            "Payments Amount Payment",
+                            "Payments Amount Payments"
+                        ],
+                        "description": "The PaymentsAmountPayment attribute of Settlements represents the total payment amounts processed, with example values including 123255, 459407, 423154, 456098, and 448613, reflecting various transaction totals.",
+                        "source": {
+                            "table": "Payments",
+                            "columns": [
+                                "Amount_Payment"
+                            ],
+                            "joins": [
+                                "Payments.Settlement_ID->Settlements.Settlement_ID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    }
+                }
+            }
+        ]
+    }
+}

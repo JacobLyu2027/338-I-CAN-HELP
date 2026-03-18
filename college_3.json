@@ -1,0 +1,1226 @@
+{
+    "rid": "college_3",
+    "name": "College 3",
+    "description": "This information encompasses the structure of an academic institution, including students, the courses they take, the faculty that teach those courses, the department they belong to.",
+    "schema_version": 3.0,
+    "data_source": {
+        "type": "sqlite",
+        "connection_string": "/home/cameron/spark-3.5.1-bin-hadoop3/local_databases/college_3.sqlite",
+        "joins": [
+            {
+                "name": "Minor_in.DNO->Department.DNO",
+                "from_table": "Minor_in",
+                "from_column": "DNO",
+                "to_table": "Department",
+                "to_column": "DNO",
+                "type": "integer"
+            },
+            {
+                "name": "Course.DNO->Department.DNO",
+                "from_table": "Course",
+                "from_column": "DNO",
+                "to_table": "Department",
+                "to_column": "DNO",
+                "type": "integer"
+            },
+            {
+                "name": "Enrolled_in.StuID->Student.StuID",
+                "from_table": "Enrolled_in",
+                "from_column": "StuID",
+                "to_table": "Student",
+                "to_column": "StuID",
+                "type": "integer"
+            },
+            {
+                "name": "Minor_in.StuID->Student.StuID",
+                "from_table": "Minor_in",
+                "from_column": "StuID",
+                "to_table": "Student",
+                "to_column": "StuID",
+                "type": "integer"
+            },
+            {
+                "name": "Enrolled_in.Grade->Gradeconversion.lettergrade",
+                "from_table": "Enrolled_in",
+                "from_column": "Grade",
+                "to_table": "Gradeconversion",
+                "to_column": "lettergrade",
+                "type": "string"
+            },
+            {
+                "name": "Member_of.FacID->Faculty.FacID",
+                "from_table": "Member_of",
+                "from_column": "FacID",
+                "to_table": "Faculty",
+                "to_column": "FacID",
+                "type": "integer"
+            },
+            {
+                "name": "Enrolled_in.CID->Course.CID",
+                "from_table": "Enrolled_in",
+                "from_column": "CID",
+                "to_table": "Course",
+                "to_column": "CID",
+                "type": "string"
+            },
+            {
+                "name": "Member_of.DNO->Department.DNO",
+                "from_table": "Member_of",
+                "from_column": "DNO",
+                "to_table": "Department",
+                "to_column": "DNO",
+                "type": "integer"
+            },
+            {
+                "name": "Course.Instructor->Faculty.FacID",
+                "from_table": "Course",
+                "from_column": "Instructor",
+                "to_table": "Faculty",
+                "to_column": "FacID",
+                "type": "integer"
+            }
+        ]
+    },
+    "ontology": {
+        "entities": [
+            {
+                "name": "Course",
+                "nicename": [
+                    "Course",
+                    "Courses"
+                ],
+                "id": {
+                    "isa": "string",
+                    "source": {
+                        "table": "Course",
+                        "columns": [
+                            "CID"
+                        ]
+                    }
+                },
+                "reference": "{CID}",
+                "metrics": [],
+                "attributes": {
+                    "Cname": {
+                        "source": {
+                            "table": "Course",
+                            "columns": [
+                                "CName"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Course Title",
+                            "Course Titles"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Cname attribute of a Course represents the course title, such as 'INTRODUCTION TO ALGORITHMS', 'INTEGRATED ELECTRONICS', 'PROBABILITY THEORY I', 'UNIX SYSTEMS PROGRAMMING', and 'RANDOM SIGNAL ANALYSIS', providing a clear and concise identification of the subject matter being taught."
+                    },
+                    "Credits": {
+                        "source": {
+                            "table": "Course",
+                            "columns": [
+                                "Credits"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Credit Hours",
+                            "Credit Hours"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Credits attribute of a Course indicates the number of credit hours awarded upon successful completion, with typical values ranging from 3 to 4, as seen in examples like [3, 4, 3, 3, 3]."
+                    },
+                    "Days": {
+                        "source": {
+                            "table": "Course",
+                            "columns": [
+                                "Days"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Class Days",
+                            "Class Days"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Days attribute of a Course indicates the specific days of the week when classes are held, with example values such as 'MTW' for Monday, Tuesday, and Wednesday, and 'ThF' for Thursday and Friday."
+                    },
+                    "Hours": {
+                        "source": {
+                            "table": "Course",
+                            "columns": [
+                                "Hours"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Class Duration",
+                            "Class Durations"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Hours attribute of a Course indicates the duration and schedule of the class, with example values such as '3' for a three-hour course, '2:30-4' for a class that meets from 2:30 to 4 PM, '10' for a ten-hour course, '1' for a one-hour session, and '10:30-12' for a class held from 10:30 to noon."
+                    },
+                    "DepartmentDivision": {
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "Division"
+                            ],
+                            "joins": [
+                                "Course.DNO->Department.DNO"
+                            ]
+                        }
+                    },
+                    "DepartmentDname": {
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "DName"
+                            ],
+                            "joins": [
+                                "Course.DNO->Department.DNO"
+                            ]
+                        }
+                    },
+                    "DepartmentRoom": {
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "Room"
+                            ],
+                            "joins": [
+                                "Course.DNO->Department.DNO"
+                            ]
+                        }
+                    },
+                    "DepartmentBuilding": {
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "Building"
+                            ],
+                            "joins": [
+                                "Course.DNO->Department.DNO"
+                            ]
+                        }
+                    },
+                    "DepartmentDphone": {
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "DPhone"
+                            ],
+                            "joins": [
+                                "Course.DNO->Department.DNO"
+                            ]
+                        }
+                    },
+                    "FacultyLname": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Lname"
+                            ],
+                            "joins": [
+                                "Course.Instructor->Faculty.FacID"
+                            ]
+                        }
+                    },
+                    "FacultyFname": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Fname"
+                            ],
+                            "joins": [
+                                "Course.Instructor->Faculty.FacID"
+                            ]
+                        }
+                    },
+                    "FacultyRank": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Rank"
+                            ],
+                            "joins": [
+                                "Course.Instructor->Faculty.FacID"
+                            ]
+                        }
+                    },
+                    "FacultySex": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Sex"
+                            ],
+                            "joins": [
+                                "Course.Instructor->Faculty.FacID"
+                            ]
+                        }
+                    },
+                    "FacultyPhone": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Phone"
+                            ],
+                            "joins": [
+                                "Course.Instructor->Faculty.FacID"
+                            ]
+                        }
+                    },
+                    "FacultyRoom": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Room"
+                            ],
+                            "joins": [
+                                "Course.Instructor->Faculty.FacID"
+                            ]
+                        }
+                    },
+                    "FacultyBuilding": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Building"
+                            ],
+                            "joins": [
+                                "Course.Instructor->Faculty.FacID"
+                            ]
+                        }
+                    }
+                },
+                "aggregable_attributes": {
+                    "EnrolledInStudentAge": {
+                        "nicename": [
+                            "Enrolled In Student Age",
+                            "Enrolled In Student Ages"
+                        ],
+                        "description": "The EnrolledInStudentAge attribute of a Course represents the ages of students currently enrolled, with example values including 20, 18, 18, 17, and 19, reflecting a diverse range of young learners.",
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Age"
+                            ],
+                            "joins": [
+                                "Enrolled_in.CID->Course.CID",
+                                "Enrolled_in.StuID->Student.StuID"
+                            ]
+                        }
+                    },
+                    "EnrolledInStudentMajor": {
+                        "nicename": [
+                            "Enrolled In Student Major",
+                            "Enrolled In Student Majors"
+                        ],
+                        "description": "The EnrolledInStudentMajor attribute of the Course represents the number of students enrolled in each major associated with the course, with example values indicating enrollment figures such as 600 for Computer Science, 520 for Mathematics, and 550 for Engineering, reflecting varying levels of interest across different disciplines.",
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Major"
+                            ],
+                            "joins": [
+                                "Enrolled_in.CID->Course.CID",
+                                "Enrolled_in.StuID->Student.StuID"
+                            ]
+                        }
+                    },
+                    "EnrolledInStudentAdvisor": {
+                        "nicename": [
+                            "Enrolled In Student Advisor",
+                            "Enrolled In Student Advisors"
+                        ],
+                        "description": "The EnrolledInStudentAdvisor attribute of the Course represents a list of unique student advisor IDs associated with enrolled students, such as [1148, 8772, 8741, 2192, 8423], facilitating personalized academic guidance and support.",
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Advisor"
+                            ],
+                            "joins": [
+                                "Enrolled_in.CID->Course.CID",
+                                "Enrolled_in.StuID->Student.StuID"
+                            ]
+                        }
+                    },
+                    "EnrolledInGradeconversionGradepoint": {
+                        "nicename": [
+                            "Enrolled In Grade conversion Grade point",
+                            "Enrolled In Grade conversions Grade points"
+                        ],
+                        "description": "The EnrolledInGradeconversionGradepoint attribute of a Course represents the grade point values assigned to student performance, with example values including 2.0, 2.7, 4.0, 1.7, and 3.3, reflecting a range of academic achievement from satisfactory to excellent.",
+                        "source": {
+                            "table": "Gradeconversion",
+                            "columns": [
+                                "gradepoint"
+                            ],
+                            "joins": [
+                                "Enrolled_in.CID->Course.CID",
+                                "Enrolled_in.Grade->Gradeconversion.lettergrade"
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Faculty",
+                "nicename": [
+                    "Faculty Member",
+                    "Faculty Members"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Faculty",
+                        "columns": [
+                            "FacID"
+                        ]
+                    }
+                },
+                "reference": "{FacID}",
+                "metrics": [],
+                "attributes": {
+                    "Lname": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Lname"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Last Name",
+                            "Last Names"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Lname attribute of Faculty represents the last names of faculty members, which can include examples such as Houlahan, Frank, Hall, Kumar, and Hughes."
+                    },
+                    "Fname": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Fname"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "First Name",
+                            "First Names"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Fname attribute of Faculty represents the first name of the faculty member, with example values including Geraldine, Michael, Robert, Lenore, and Arthur."
+                    },
+                    "Rank": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Rank"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Academic Rank",
+                            "Academic Ranks"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Rank attribute of Faculty indicates their academic position within the institution, with example values including Professor, AsstProf (Assistant Professor), and AssocProf (Associate Professor), reflecting varying levels of experience and responsibility in their academic careers."
+                    },
+                    "Sex": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Sex"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Gender",
+                            "Genders"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Sex attribute of Faculty indicates the gender of the faculty members, with example values including 'M' for male and 'F' for female, as seen in a sample group of five faculty members: ['M', 'M', 'M', 'M', 'F']."
+                    },
+                    "Phone": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Phone"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Extension",
+                            "Extensions"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Phone attribute of Faculty represents the unique extension numbers assigned to each faculty member, allowing for direct communication; for example, some of the extension numbers include 1838, 3402, 2890, 3121, and 5427."
+                    },
+                    "Room": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Room"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Room",
+                            "Rooms"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Room attribute of Faculty indicates the specific classroom or office location assigned to faculty members, with example values including rooms such as 317, 328, 119, 288, and 218."
+                    },
+                    "Building": {
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Building"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Building",
+                            "Buildings"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Building attribute of Faculty indicates the physical locations associated with their offices or departments, such as Krieger and NEB, which may include multiple instances of each building like Krieger and NEB."
+                    }
+                },
+                "aggregable_attributes": {
+                    "CourseDepartmentDphone": {
+                        "nicename": [
+                            "Course Department D phone",
+                            "Course Department D phones"
+                        ],
+                        "description": "The CourseDepartmentDphone attribute of Faculty represents the departmental phone numbers associated with various courses, with example values including 7055, 7501, 7540, 7524, and 7119. This attribute facilitates communication within the academic department by providing direct contact numbers for faculty members.",
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "DPhone"
+                            ],
+                            "joins": [
+                                "Course.Instructor->Faculty.FacID",
+                                "Course.DNO->Department.DNO"
+                            ]
+                        }
+                    },
+                    "CourseEnrolledInStudentAge": {
+                        "nicename": [
+                            "Course Enrolled In Student Age",
+                            "Courses Enrolled In Student Ages"
+                        ],
+                        "description": "The CourseEnrolledInStudentAge attribute of Faculty represents the ages of students currently enrolled in their courses, with example values including 20, 20, 26, 21, and 27, reflecting a diverse range of student ages within the classroom.",
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Age"
+                            ],
+                            "joins": [
+                                "Course.Instructor->Faculty.FacID",
+                                "Enrolled_in.CID->Course.CID",
+                                "Enrolled_in.StuID->Student.StuID"
+                            ]
+                        }
+                    },
+                    "CourseEnrolledInStudentMajor": {
+                        "nicename": [
+                            "Course Enrolled In Student Major",
+                            "Courses Enrolled In Student Majors"
+                        ],
+                        "description": "The CourseEnrolledInStudentMajor attribute of Faculty indicates the specific courses associated with various student majors, with example values such as 50, 520, 100, 550, and 520 representing distinct course identifiers linked to the academic programs they support.",
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Major"
+                            ],
+                            "joins": [
+                                "Course.Instructor->Faculty.FacID",
+                                "Enrolled_in.CID->Course.CID",
+                                "Enrolled_in.StuID->Student.StuID"
+                            ]
+                        }
+                    },
+                    "CourseEnrolledInStudentAdvisor": {
+                        "nicename": [
+                            "Course Enrolled In Student Advisor",
+                            "Courses Enrolled In Student Advisors"
+                        ],
+                        "description": "The CourseEnrolledInStudentAdvisor attribute of Faculty represents the specific courses, such as [1121, 8772, 8772, 5718, 7712], that faculty members are advising students on, reflecting their areas of expertise and involvement in student academic guidance.",
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Advisor"
+                            ],
+                            "joins": [
+                                "Course.Instructor->Faculty.FacID",
+                                "Enrolled_in.CID->Course.CID",
+                                "Enrolled_in.StuID->Student.StuID"
+                            ]
+                        }
+                    },
+                    "CourseCredits": {
+                        "nicename": [
+                            "Course Credits",
+                            "Course Credits"
+                        ],
+                        "description": "The CourseCredits attribute of Faculty represents the number of credits assigned to each course taught, with example values such as 3, 4, 4, 1, and 3 indicating the varying credit weight of different courses within the curriculum.",
+                        "source": {
+                            "table": "Course",
+                            "columns": [
+                                "Credits"
+                            ],
+                            "joins": [
+                                "Course.Instructor->Faculty.FacID"
+                            ]
+                        }
+                    },
+                    "CourseEnrolledInGradeconversionGradepoint": {
+                        "nicename": [
+                            "Course Enrolled In Grade conversion Grade point",
+                            "Courses Enrolled In Grade Conversion Grade Points"
+                        ],
+                        "description": "The CourseEnrolledInGradeconversionGradepoint attribute of Faculty represents the grade point values assigned to courses, with example values including 2.3, 1.0, 4.0, 1.3, and 1.7, reflecting a range of academic performance levels.",
+                        "source": {
+                            "table": "Gradeconversion",
+                            "columns": [
+                                "gradepoint"
+                            ],
+                            "joins": [
+                                "Course.Instructor->Faculty.FacID",
+                                "Enrolled_in.CID->Course.CID",
+                                "Enrolled_in.Grade->Gradeconversion.lettergrade"
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Department",
+                "nicename": [
+                    "Department",
+                    "Departments"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Department",
+                        "columns": [
+                            "DNO"
+                        ]
+                    }
+                },
+                "reference": "{DNO}",
+                "metrics": [],
+                "attributes": {
+                    "Division": {
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "Division"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Division",
+                            "Divisions"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Division attribute of the Department categorizes various units within an organization, with example values such as 'AS' for Arts and Sciences and 'EN' for Engineering, indicating the specific focus areas of each department."
+                    },
+                    "Dname": {
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "DName"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Department Name",
+                            "Department Names"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Dname attribute of the Department represents the name of the academic department, such as 'Chemical Engineering', 'Biology', 'History', 'Philosophy', or 'Economics', reflecting the diverse fields of study offered within an educational institution."
+                    },
+                    "Room": {
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "Room"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Room",
+                            "Rooms"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Room attribute of the Department specifies the physical location of the department within the building, with example values including rooms such as 122, 146, 440, 128, and 225."
+                    },
+                    "Building": {
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "Building"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Building",
+                            "Buildings"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Building attribute of the Department specifies the physical location of the department's offices and facilities, which may include notable structures such as Bloomberg, Gilman, Mudd, and Latrobe."
+                    },
+                    "Dphone": {
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "DPhone"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Department Phone",
+                            "Department Phones"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Dphone attribute of the Department represents the contact phone numbers for various departments, with example values including 8482, 7195, 7132, 7524, and 7556."
+                    }
+                },
+                "aggregable_attributes": {
+                    "CourseEnrolledInStudentAge": {
+                        "nicename": [
+                            "Course Enrolled In Student Age",
+                            "Courses Enrolled In Student Ages"
+                        ],
+                        "description": "The CourseEnrolledInStudentAge attribute of the Department reflects the ages of students currently enrolled in courses, showcasing a diverse age range with example values such as 27, 18, 19, 19, and 17. This attribute highlights the varying life stages and experiences of students within the academic environment.",
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Age"
+                            ],
+                            "joins": [
+                                "Course.DNO->Department.DNO",
+                                "Enrolled_in.CID->Course.CID",
+                                "Enrolled_in.StuID->Student.StuID"
+                            ]
+                        }
+                    },
+                    "CourseEnrolledInStudentMajor": {
+                        "nicename": [
+                            "Course Enrolled In Student Major",
+                            "Courses Enrolled In Student Majors"
+                        ],
+                        "description": "The CourseEnrolledInStudentMajor attribute of the Department reflects the number of students enrolled in various courses within their major, with example values indicating enrollment figures such as 600, 540, 600, 100, and 550 across different courses. This data helps in assessing student interest and resource allocation within the department.",
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Major"
+                            ],
+                            "joins": [
+                                "Course.DNO->Department.DNO",
+                                "Enrolled_in.CID->Course.CID",
+                                "Enrolled_in.StuID->Student.StuID"
+                            ]
+                        }
+                    },
+                    "CourseEnrolledInStudentAdvisor": {
+                        "nicename": [
+                            "Course Enrolled In Student Advisor",
+                            "Courses Enrolled In Student Advisors"
+                        ],
+                        "description": "The CourseEnrolledInStudentAdvisor attribute of the Department tracks the specific courses that students are enrolled in under the guidance of their academic advisors, with example values including course IDs such as 1148, 2311, and 8722, indicating a diverse range of subjects and academic pathways.",
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Advisor"
+                            ],
+                            "joins": [
+                                "Course.DNO->Department.DNO",
+                                "Enrolled_in.CID->Course.CID",
+                                "Enrolled_in.StuID->Student.StuID"
+                            ]
+                        }
+                    },
+                    "MemberOfFacultyCourseEnrolledInGradeconversionGradepoint": {
+                        "nicename": [
+                            "Member Of Faculty Course Enrolled In Grade conversion Grade point",
+                            "Members Of Faculty Courses Enrolled In Grade conversions Grade points"
+                        ],
+                        "description": "The MemberOfFacultyCourseEnrolledInGradeconversionGradepoint attribute of the Department represents the grade point values assigned to courses, with example values including 0.0 for failing grades, 1.0 for a D grade, 1.7 for a D+, 3.0 for a B grade, and 3.3 for a B+ grade. This attribute is essential for converting letter grades into a standardized grade point system for academic evaluation.",
+                        "source": {
+                            "table": "Gradeconversion",
+                            "columns": [
+                                "gradepoint"
+                            ],
+                            "joins": [
+                                "Member_of.DNO->Department.DNO",
+                                "Member_of.FacID->Faculty.FacID",
+                                "Course.Instructor->Faculty.FacID",
+                                "Enrolled_in.CID->Course.CID",
+                                "Enrolled_in.Grade->Gradeconversion.lettergrade"
+                            ]
+                        }
+                    },
+                    "MemberOfFacultyCourseCredits": {
+                        "nicename": [
+                            "Member Of Faculty Course Credits",
+                            "Members Of Faculty Course Credits"
+                        ],
+                        "description": "The MemberOfFacultyCourseCredits attribute of the Department specifies the credit values assigned to courses offered by faculty members, with example values including 4 credits for a core course and 3 credits for several elective courses, such as [4, 3, 3, 3, 3].",
+                        "source": {
+                            "table": "Course",
+                            "columns": [
+                                "Credits"
+                            ],
+                            "joins": [
+                                "Member_of.DNO->Department.DNO",
+                                "Member_of.FacID->Faculty.FacID",
+                                "Course.Instructor->Faculty.FacID"
+                            ]
+                        }
+                    },
+                    "MemberOfFacultyPhone": {
+                        "nicename": [
+                            "Member Of Faculty Phone",
+                            "Members Of Faculty Phone"
+                        ],
+                        "description": "The MemberOfFacultyPhone attribute of the Department represents the phone numbers of faculty members, with example values including 3593, 3440, 2303, 2152, and 2105, facilitating direct communication within the academic unit.",
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Phone"
+                            ],
+                            "joins": [
+                                "Member_of.DNO->Department.DNO",
+                                "Member_of.FacID->Faculty.FacID"
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Student",
+                "nicename": [
+                    "Student",
+                    "Students"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "Student",
+                        "columns": [
+                            "StuID"
+                        ]
+                    }
+                },
+                "reference": "{StuID}",
+                "metrics": [],
+                "attributes": {
+                    "Lname": {
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "LName"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Last Name",
+                            "Last Names"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Lname attribute of a Student represents the student's last name, which can include values such as 'Pang', 'Apap', 'Prater', 'Thornton', and 'Schwartz'."
+                    },
+                    "Fname": {
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Fname"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "First Name",
+                            "First Names"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Fname attribute of a Student represents the first name of the individual, with example values including 'Bruce', 'Eric', 'Derek', and 'Sarah'."
+                    },
+                    "Age": {
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Age"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Age",
+                            "Ages"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Age attribute of a Student represents the student's current age, with example values ranging from 16 to 21, such as 16, 18, 18, 20, and 21."
+                    },
+                    "Sex": {
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Sex"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Gender",
+                            "Genders"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Sex attribute of a Student indicates the gender of the individual, with example values including 'F' for female and 'M' for male, as seen in a sample set of students: ['F', 'M', 'M', 'M', 'M']."
+                    },
+                    "Major": {
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Major"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Field of Study",
+                            "Fields of Study"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Major attribute of a Student represents their primary field of study, with example values indicating various academic disciplines, such as 520 for Computer Science and 600 for Business Administration, reflecting the diverse interests and career paths of students."
+                    },
+                    "Advisor": {
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Advisor"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Advisor",
+                            "Advisors"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Advisor attribute of a Student represents the unique identification numbers of faculty members assigned to guide and support students in their academic journey, with example values including 5718, 8423, 2192, 8722, and 1148."
+                    },
+                    "CityCode": {
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "city_code"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "City Code",
+                            "City Codes"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The CityCode attribute of a Student represents the airport code of the city where the student resides, with example values including 'YYZ' for Toronto, 'PIT' for Pittsburgh, 'PHL' for Philadelphia, 'SFO' for San Francisco, and 'HKG' for Hong Kong."
+                    }
+                },
+                "aggregable_attributes": {
+                    "EnrolledInGradeconversionGradepoint": {
+                        "nicename": [
+                            "Enrolled In Grade conversion Grade point",
+                            "Enrolled In Grade conversions Grade points"
+                        ],
+                        "description": "The EnrolledInGradeconversionGradepoint attribute of a Student represents the student's grade point average on a scale typically ranging from 0.0 to 4.0, with example values including 2.3, 1.3, 2.7, 4.0, and 3.0, reflecting varying levels of academic performance.",
+                        "source": {
+                            "table": "Gradeconversion",
+                            "columns": [
+                                "gradepoint"
+                            ],
+                            "joins": [
+                                "Enrolled_in.StuID->Student.StuID",
+                                "Enrolled_in.Grade->Gradeconversion.lettergrade"
+                            ]
+                        }
+                    },
+                    "MinorInDepartmentCourseCredits": {
+                        "nicename": [
+                            "Minor In Department Course Credits",
+                            "Minors In Department Course Credits"
+                        ],
+                        "description": "The MinorInDepartmentCourseCredits attribute of a Student represents the total number of credits earned in courses related to their minor, with example values indicating that a student has completed five courses, each worth 3 credits, totaling 15 credits.",
+                        "source": {
+                            "table": "Course",
+                            "columns": [
+                                "Credits"
+                            ],
+                            "joins": [
+                                "Minor_in.StuID->Student.StuID",
+                                "Minor_in.DNO->Department.DNO",
+                                "Course.DNO->Department.DNO"
+                            ]
+                        }
+                    },
+                    "MinorInDepartmentDphone": {
+                        "nicename": [
+                            "Minor In Department D phone",
+                            "Minors In Department D phones"
+                        ],
+                        "description": "The MinorInDepartmentDphone attribute of a Student represents the unique identification numbers associated with their minor in Department D, with example values including 7227, 7170, 7272, 7195, and 7556.",
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "DPhone"
+                            ],
+                            "joins": [
+                                "Minor_in.StuID->Student.StuID",
+                                "Minor_in.DNO->Department.DNO"
+                            ]
+                        }
+                    },
+                    "MinorInDepartmentCourseFacultyPhone": {
+                        "nicename": [
+                            "Minor In Department Course Faculty Phone",
+                            "Minors In Department Course Faculty Phones"
+                        ],
+                        "description": "The MinorInDepartmentCourseFacultyPhone attribute of a Student contains a list of faculty phone numbers associated with their minor department courses, such as 6654, 8972, 5666, 2105, and 1035, providing essential contact information for academic support.",
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Phone"
+                            ],
+                            "joins": [
+                                "Minor_in.StuID->Student.StuID",
+                                "Minor_in.DNO->Department.DNO",
+                                "Course.DNO->Department.DNO",
+                                "Course.Instructor->Faculty.FacID"
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Gradeconversion",
+                "nicename": [
+                    "Grade Conversion",
+                    "Grade Conversions"
+                ],
+                "id": {
+                    "isa": "string",
+                    "source": {
+                        "table": "Gradeconversion",
+                        "columns": [
+                            "lettergrade"
+                        ]
+                    }
+                },
+                "reference": "{lettergrade}",
+                "metrics": [],
+                "attributes": {
+                    "Gradepoint": {
+                        "source": {
+                            "table": "Gradeconversion",
+                            "columns": [
+                                "gradepoint"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Grade Point",
+                            "Grade Points"
+                        ],
+                        "isa": "float",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Gradepoint attribute of Gradeconversion represents a numerical value assigned to academic performance, with example values including 0.7, 1.3, 1.7, 2.7, and 3.7, reflecting varying levels of achievement on a standardized scale."
+                    }
+                },
+                "aggregable_attributes": {
+                    "EnrolledInStudentAge": {
+                        "nicename": [
+                            "Enrolled In Student Age",
+                            "Enrolled In Student Ages"
+                        ],
+                        "description": "The EnrolledInStudentAge attribute of Gradeconversion represents the ages of students currently enrolled, with example values including 22, 18, 20, 20, and 18, reflecting a diverse range of ages within the student population.",
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Age"
+                            ],
+                            "joins": [
+                                "Enrolled_in.Grade->Gradeconversion.lettergrade",
+                                "Enrolled_in.StuID->Student.StuID"
+                            ]
+                        }
+                    },
+                    "EnrolledInStudentMajor": {
+                        "nicename": [
+                            "Enrolled In Student Major",
+                            "Enrolled In Student Majors"
+                        ],
+                        "description": "The EnrolledInStudentMajor attribute of Gradeconversion represents the specific academic programs in which students are enrolled, with example values such as 520, 540, 600, 50, and 600 indicating different major codes associated with various fields of study.",
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Major"
+                            ],
+                            "joins": [
+                                "Enrolled_in.Grade->Gradeconversion.lettergrade",
+                                "Enrolled_in.StuID->Student.StuID"
+                            ]
+                        }
+                    },
+                    "EnrolledInStudentAdvisor": {
+                        "nicename": [
+                            "Enrolled In Student Advisor",
+                            "Enrolled In Student Advisors"
+                        ],
+                        "description": "The EnrolledInStudentAdvisor attribute of Gradeconversion represents a list of unique student advisor IDs associated with enrolled students, such as [2311, 8918, 2311, 7134, 8723], indicating the advisors responsible for guiding these students through their academic journey.",
+                        "source": {
+                            "table": "Student",
+                            "columns": [
+                                "Advisor"
+                            ],
+                            "joins": [
+                                "Enrolled_in.Grade->Gradeconversion.lettergrade",
+                                "Enrolled_in.StuID->Student.StuID"
+                            ]
+                        }
+                    },
+                    "EnrolledInCourseCredits": {
+                        "nicename": [
+                            "Enrolled In Course Credits",
+                            "Enrolled In Course Credits"
+                        ],
+                        "description": "The EnrolledInCourseCredits attribute of Gradeconversion represents the credit hours assigned to each course a student is enrolled in, with example values such as [3, 3, 3, 3, 3] indicating that the student is taking five courses, each worth three credits.",
+                        "source": {
+                            "table": "Course",
+                            "columns": [
+                                "Credits"
+                            ],
+                            "joins": [
+                                "Enrolled_in.Grade->Gradeconversion.lettergrade",
+                                "Enrolled_in.CID->Course.CID"
+                            ]
+                        }
+                    },
+                    "EnrolledInCourseDepartmentDphone": {
+                        "nicename": [
+                            "Enrolled In Course Department D phone",
+                            "Enrolled In Course Department D phones"
+                        ],
+                        "description": "The EnrolledInCourseDepartmentDphone attribute of Gradeconversion represents the unique department phone numbers associated with enrolled courses, such as 7429, 8577, 7117, 7055, and 8680, facilitating communication between students and academic departments.",
+                        "source": {
+                            "table": "Department",
+                            "columns": [
+                                "DPhone"
+                            ],
+                            "joins": [
+                                "Enrolled_in.Grade->Gradeconversion.lettergrade",
+                                "Enrolled_in.CID->Course.CID",
+                                "Course.DNO->Department.DNO"
+                            ]
+                        }
+                    },
+                    "EnrolledInCourseFacultyPhone": {
+                        "nicename": [
+                            "Enrolled In Course Faculty Phone",
+                            "Enrolled In Course Faculty Phones"
+                        ],
+                        "description": "The EnrolledInCourseFacultyPhone attribute of Gradeconversion captures the phone numbers of faculty members associated with enrolled courses, with example values including [2032, 3402, 2184, 3121, 2021]. This attribute ensures that students can easily reach their instructors for academic support and inquiries.",
+                        "source": {
+                            "table": "Faculty",
+                            "columns": [
+                                "Phone"
+                            ],
+                            "joins": [
+                                "Enrolled_in.Grade->Gradeconversion.lettergrade",
+                                "Enrolled_in.CID->Course.CID",
+                                "Course.Instructor->Faculty.FacID"
+                            ]
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

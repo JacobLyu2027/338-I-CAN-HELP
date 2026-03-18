@@ -1,0 +1,19 @@
+# I Can Help Feasibility Engine
+# Python 3.8+
+
+# LLM-based intent parsing and optional LLM ring selection
+openai>=1.0.0
+
+# Optional: load OPENAI_API_KEY from .env
+python-dotenv>=1.0.0
+
+# Web UI (Phase 5)
+fastapi>=0.100.0
+uvicorn>=0.22.0
+
+# Optional: for test_can_help.py
+# pytest>=7.0.0
+
+# Usage:
+#   export OPENAI_API_KEY=...
+#   export USE_LLM_RING_SELECTOR=true   # optional: use LLM to rank Rings

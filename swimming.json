@@ -1,0 +1,605 @@
+{
+    "rid": "swimming",
+    "name": "Swimming",
+    "description": "The information here details a collection of swimming events (swim meets), including the stadiums at which the events take place and the swimmers competing in the events. Information on each of the race results (records) for swimmers at that event is also included.",
+    "schema_version": 3.0,
+    "data_source": {
+        "type": "sqlite",
+        "connection_string": "/home/cameron/spark-3.5.1-bin-hadoop3/local_databases/swimming.sqlite",
+        "joins": [
+            {
+                "name": "record.Swimmer_ID->swimmer.ID",
+                "from_table": "record",
+                "from_column": "Swimmer_ID",
+                "to_table": "swimmer",
+                "to_column": "ID",
+                "type": "integer"
+            },
+            {
+                "name": "record.Event_ID->event.ID",
+                "from_table": "record",
+                "from_column": "Event_ID",
+                "to_table": "event",
+                "to_column": "ID",
+                "type": "integer"
+            },
+            {
+                "name": "event.Stadium_ID->stadium.ID",
+                "from_table": "event",
+                "from_column": "Stadium_ID",
+                "to_table": "stadium",
+                "to_column": "ID",
+                "type": "integer"
+            }
+        ]
+    },
+    "ontology": {
+        "entities": [
+            {
+                "name": "Event",
+                "nicename": [
+                    "Event",
+                    "Events"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "event",
+                        "columns": [
+                            "ID"
+                        ]
+                    }
+                },
+                "reference": "{ID}",
+                "metrics": [],
+                "attributes": {
+                    "Name": {
+                        "source": {
+                            "table": "event",
+                            "columns": [
+                                "Name"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Event Title",
+                            "Event Titles"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Name attribute of an Event represents the specific title of the competition, such as 'World Master', 'European FINA', 'World Junior', 'IPC', or 'FINA', highlighting the event's significance and level of competition."
+                    },
+                    "Year": {
+                        "source": {
+                            "table": "event",
+                            "columns": [
+                                "Year"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Year",
+                            "Years"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Year attribute of an Event represents the specific year in which the event occurred, with example values including 2011, 2013, 2014, 2016, and 2017."
+                    },
+                    "StadiumName": {
+                        "source": {
+                            "table": "stadium",
+                            "columns": [
+                                "name"
+                            ],
+                            "joins": [
+                                "event.Stadium_ID->stadium.ID"
+                            ]
+                        }
+                    },
+                    "StadiumCapacity": {
+                        "source": {
+                            "table": "stadium",
+                            "columns": [
+                                "Capacity"
+                            ],
+                            "joins": [
+                                "event.Stadium_ID->stadium.ID"
+                            ]
+                        }
+                    },
+                    "StadiumCity": {
+                        "source": {
+                            "table": "stadium",
+                            "columns": [
+                                "City"
+                            ],
+                            "joins": [
+                                "event.Stadium_ID->stadium.ID"
+                            ]
+                        }
+                    },
+                    "StadiumCountry": {
+                        "source": {
+                            "table": "stadium",
+                            "columns": [
+                                "Country"
+                            ],
+                            "joins": [
+                                "event.Stadium_ID->stadium.ID"
+                            ]
+                        }
+                    },
+                    "StadiumOpeningYear": {
+                        "source": {
+                            "table": "stadium",
+                            "columns": [
+                                "Opening_year"
+                            ],
+                            "joins": [
+                                "event.Stadium_ID->stadium.ID"
+                            ]
+                        }
+                    }
+                },
+                "aggregable_attributes": {
+                    "RecordId": {
+                        "nicename": [
+                            "Record Id",
+                            "Record IDs"
+                        ],
+                        "description": "The RecordId attribute of an Event uniquely identifies each event instance, with example values such as 8, 4, 10, 12, and 7, ensuring precise tracking and management of event data.",
+                        "source": {
+                            "table": "record",
+                            "columns": [
+                                "ID"
+                            ],
+                            "joins": [
+                                "record.Event_ID->event.ID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "RecordSwimmerMeter100": {
+                        "nicename": [
+                            "Record Swimmer Meter 100",
+                            "Record Swimmer Meters 100"
+                        ],
+                        "description": "The RecordSwimmerMeter100 attribute of the Event captures the recorded times for 100-meter swims, showcasing performance variations with example values such as [57.31, 57.34, 57.66, 57.31, 55.67] that reflect the athletes' competitive times.",
+                        "source": {
+                            "table": "swimmer",
+                            "columns": [
+                                "meter_100"
+                            ],
+                            "joins": [
+                                "record.Event_ID->event.ID",
+                                "record.Swimmer_ID->swimmer.ID"
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Stadium",
+                "nicename": [
+                    "Stadium",
+                    "Stadiums"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "stadium",
+                        "columns": [
+                            "ID"
+                        ]
+                    }
+                },
+                "reference": "{ID}",
+                "metrics": [],
+                "attributes": {
+                    "Name": {
+                        "source": {
+                            "table": "stadium",
+                            "columns": [
+                                "name"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Stadium Name",
+                            "Stadium Names"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Name attribute of a Stadium represents its unique identifier, often reflecting its location or sponsorship, as seen in examples like 'Northumberland Development Project', 'Estadio La Peineta', 'Gazprom Arena', 'Stade des Lumi\u00e8res', and 'Baku Olympic Stadium'."
+                    },
+                    "Capacity": {
+                        "source": {
+                            "table": "stadium",
+                            "columns": [
+                                "Capacity"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Seating Capacity",
+                            "Seating Capacities"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Capacity attribute of a Stadium indicates the maximum number of spectators it can accommodate, with examples ranging from 45,015 to 75,000, showcasing venues like those with capacities of 68,000, 67,500, and 56,250."
+                    },
+                    "City": {
+                        "source": {
+                            "table": "stadium",
+                            "columns": [
+                                "City"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "City",
+                            "Cities"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The City attribute of a Stadium represents the location where the venue is situated, with notable examples including Kaliningrad, Saint Petersburg, Baku, London, and Madrid, each contributing to the unique cultural and sporting identity of the stadium."
+                    },
+                    "Country": {
+                        "source": {
+                            "table": "stadium",
+                            "columns": [
+                                "Country"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Country",
+                            "Countries"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Country attribute of a Stadium indicates the nation where the venue is located, with examples including Spain, Russia, Azerbaijan, and Hungary, each hosting significant sporting events."
+                    },
+                    "OpeningYear": {
+                        "source": {
+                            "table": "stadium",
+                            "columns": [
+                                "Opening_year"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Opening Year",
+                            "Opening Years"
+                        ],
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The OpeningYear attribute of a Stadium indicates the year in which the venue was inaugurated, with example values such as 2004, 2005, and 2006 reflecting the diverse timelines of stadium constructions."
+                    }
+                },
+                "aggregable_attributes": {
+                    "EventRecordId": {
+                        "nicename": [
+                            "Event Record Id",
+                            "Event Record IDs"
+                        ],
+                        "description": "The EventRecordId attribute of the Stadium uniquely identifies each event, with example values such as 1, 6, 5, 12, and 4 representing different occurrences hosted at the venue.",
+                        "source": {
+                            "table": "record",
+                            "columns": [
+                                "ID"
+                            ],
+                            "joins": [
+                                "event.Stadium_ID->stadium.ID",
+                                "record.Event_ID->event.ID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "EventRecordSwimmerMeter100": {
+                        "nicename": [
+                            "Event Record Swimmer Meter 100",
+                            "Event Record Swimmer Meters 100"
+                        ],
+                        "description": "The EventRecordSwimmerMeter100 attribute of Stadium captures the recorded times of swimmers in the 100-meter event, showcasing impressive performances such as 57.84, 55.67, 57.34, 57.35, and 57.66 seconds. This attribute reflects the competitive spirit and skill level of athletes in this fast-paced race.",
+                        "source": {
+                            "table": "swimmer",
+                            "columns": [
+                                "meter_100"
+                            ],
+                            "joins": [
+                                "event.Stadium_ID->stadium.ID",
+                                "record.Event_ID->event.ID",
+                                "record.Swimmer_ID->swimmer.ID"
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Swimmer",
+                "nicename": [
+                    "Swimmer",
+                    "Swimmers"
+                ],
+                "id": {
+                    "isa": "integer",
+                    "source": {
+                        "table": "swimmer",
+                        "columns": [
+                            "ID"
+                        ]
+                    }
+                },
+                "reference": "{ID}",
+                "metrics": [],
+                "attributes": {
+                    "Name": {
+                        "source": {
+                            "table": "swimmer",
+                            "columns": [
+                                "name"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Swimmer Name",
+                            "Swimmer Names"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Name attribute of a Swimmer represents the athlete's full name, such as 'Craig Stevens', 'Ryan Cochrane', 'Przemys\u0142aw Sta\u0144czyk', 'Sergiy Fesenko', and 'Grant Hackett', highlighting their individual identities in the sport."
+                    },
+                    "Nationality": {
+                        "source": {
+                            "table": "swimmer",
+                            "columns": [
+                                "Nationality"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Nationality",
+                            "Nationalities"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Nationality attribute of a Swimmer indicates the country they represent in competitions, with example values including Australia, Tunisia, France, and Poland. This attribute highlights the diverse backgrounds of athletes from various nations, showcasing their unique cultural identities in the sport."
+                    },
+                    "Meter100": {
+                        "source": {
+                            "table": "swimmer",
+                            "columns": [
+                                "meter_100"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "100m Time",
+                            "100m Times"
+                        ],
+                        "isa": "float",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ],
+                        "description": "The Meter100 attribute of a Swimmer represents their performance in a 100-meter race, with example times showcasing competitive speeds such as 57.66, 57.35, 55.67, 57.84, and 57.31 seconds. These values highlight the swimmer's ability to consistently achieve impressive results in short-distance events."
+                    },
+                    "Meter200": {
+                        "source": {
+                            "table": "swimmer",
+                            "columns": [
+                                "meter_200"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "200 Meter Time",
+                            "200 Meter Times"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Meter200 attribute of a Swimmer represents their performance in the 200-meter race, with example times such as '1:57.10', '1:57.26', '1:56.44', '1:54.40', and '1:57.26' showcasing the competitive range of their finishing times."
+                    },
+                    "Meter300": {
+                        "source": {
+                            "table": "swimmer",
+                            "columns": [
+                                "meter_300"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "300 Meter Time",
+                            "300 Meter Times"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Meter300 attribute of a Swimmer represents their performance in a 300-meter race, with example times such as 2:53.46, 2:56.02, 2:57.10, 2:56.04, and 2:56.95 showcasing the competitive range of their finishing times."
+                    },
+                    "Meter400": {
+                        "source": {
+                            "table": "swimmer",
+                            "columns": [
+                                "meter_400"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "400 Meter Time",
+                            "400 Meter Times"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Meter400 attribute of Swimmer represents the athlete's performance in a 400-meter race, with example times such as '3:55.37', '3:57.12', '3:55.36', '3:57.00', and '3:56.34' showcasing competitive finishing times."
+                    },
+                    "Meter500": {
+                        "source": {
+                            "table": "swimmer",
+                            "columns": [
+                                "meter_500"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "500 Meter Time",
+                            "500 Meter Times"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Meter500 attribute of a Swimmer represents their performance in a 500-meter race, showcasing times such as 4:52.85, 4:55.08, 4:54.21, 4:56.15, and 4:54.19, which highlight the athlete's speed and endurance in competitive swimming."
+                    },
+                    "Meter600": {
+                        "source": {
+                            "table": "swimmer",
+                            "columns": [
+                                "meter_600"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "600 Meter Time",
+                            "600 Meter Times"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Meter600 attribute of a Swimmer represents their performance in a 600-meter race, with example times such as 5:56.99, 5:53.03, 5:57.10, 5:52.59, and 5:56.31 showcasing the competitive range of their finishing times."
+                    },
+                    "Meter700": {
+                        "source": {
+                            "table": "swimmer",
+                            "columns": [
+                                "meter_700"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "700 Meter Time",
+                            "700 Meter Times"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Meter700 attribute of a Swimmer represents their performance in a 700-meter race, with example times showcasing competitive results such as '6:55.07', '6:57.69', '6:52.69', '6:52.58', and '6:50.91'. These times reflect the swimmer's speed and endurance in this challenging distance event."
+                    },
+                    "Time": {
+                        "source": {
+                            "table": "swimmer",
+                            "columns": [
+                                "Time"
+                            ],
+                            "joins": []
+                        },
+                        "nicename": [
+                            "Race Time",
+                            "Race Times"
+                        ],
+                        "isa": "string",
+                        "type": [
+                            "Categorical"
+                        ],
+                        "description": "The Time attribute of a Swimmer represents their performance in a race, typically recorded in minutes and seconds, with example values such as '7:48.67', '7:46.95', '7:56.56', '7:49.98', and '7:52.04' showcasing the varying completion times of different swimmers."
+                    }
+                },
+                "aggregable_attributes": {
+                    "RecordId": {
+                        "nicename": [
+                            "Record Id",
+                            "Record IDs"
+                        ],
+                        "description": "The RecordId attribute of a Swimmer uniquely identifies each swimmer's performance record, with example values such as 7, 9, 8, 3, and 4 representing distinct entries in the database.",
+                        "source": {
+                            "table": "record",
+                            "columns": [
+                                "ID"
+                            ],
+                            "joins": [
+                                "record.Swimmer_ID->swimmer.ID"
+                            ]
+                        },
+                        "isa": "integer",
+                        "type": [
+                            "Numeric",
+                            "Metric"
+                        ]
+                    },
+                    "RecordEventStadiumCapacity": {
+                        "nicename": [
+                            "Record Event Stadium Capacity",
+                            "Record Event Stadium Capacities"
+                        ],
+                        "description": "The RecordEventStadiumCapacity attribute of a Swimmer indicates the maximum seating capacity of the venue where a record event took place, with example values such as 68,000, 47,659, 67,500, 75,000, and 69,501 showcasing the diverse range of stadium sizes that host competitive swimming events.",
+                        "source": {
+                            "table": "stadium",
+                            "columns": [
+                                "Capacity"
+                            ],
+                            "joins": [
+                                "record.Swimmer_ID->swimmer.ID",
+                                "record.Event_ID->event.ID",
+                                "event.Stadium_ID->stadium.ID"
+                            ]
+                        }
+                    },
+                    "RecordEventStadiumOpeningYear": {
+                        "nicename": [
+                            "Record Event Stadium Opening Year",
+                            "Record Event Stadium Opening Years"
+                        ],
+                        "description": "The RecordEventStadiumOpeningYear attribute of a Swimmer indicates the year in which the stadium hosting their record-setting event was opened, with example values such as 2005 and 2004 reflecting the venues used for various competitions.",
+                        "source": {
+                            "table": "stadium",
+                            "columns": [
+                                "Opening_year"
+                            ],
+                            "joins": [
+                                "record.Swimmer_ID->swimmer.ID",
+                                "record.Event_ID->event.ID",
+                                "event.Stadium_ID->stadium.ID"
+                            ]
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}
